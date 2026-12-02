@@ -1,0 +1,2849 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohit's Exam Portfolio</title>
+<style>
+  :root {
+    --bg: #070d1c;
+    --bg-2: #111830;
+    --card: #101a30;
+    --card-2: #1b2547;
+    --line: #24325a;
+    --text: #f4f6fb;
+    --text-2: #a9b4d0;
+    --text-3: #6b7899;
+    --shadow: 0 10px 30px rgba(0,0,0,.45);
+    --pill: rgba(17,24,48,.92);
+    --hot-bg: rgba(250,204,21,.13);
+    --hot-line: rgba(250,204,21,.5);
+    --hot-text: #fde047;
+    --icon-text: #ffffff;
+    --serif: Georgia, 'Times New Roman', 'Noto Serif Devanagari', serif;
+
+    --ssc: #818cf8;  --ssc-2: #3b82f6;
+    --rail: #34d399; --rail-2: #14b8a6;
+    --bank: #fbbf24; --bank-2: #f97316;
+    --sc: var(--ssc); --sc-2: var(--ssc-2);
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f3ec;
+    --bg-2: #efe9dc;
+    --card: #ffffff;
+    --card-2: #fbf8f1;
+    --line: #e3dac6;
+    --text: #1c1917;
+    --text-2: #57534e;
+    --text-3: #a8a29e;
+    --shadow: 0 8px 24px rgba(60,40,10,.10);
+    --pill: rgba(255,255,255,.95);
+    --hot-bg: #fef3c7;
+    --hot-line: #f5c04a;
+    --hot-text: #78350f;
+    --icon-text: #1e3a8a;
+    --ssc: #4f46e5;  --ssc-2: #2563eb;
+    --rail: #059669; --rail-2: #0d9488;
+    --bank: #d97706; --bank-2: #ea580c;
+  }
+  body[data-sector="ssc"]    { --sc: var(--ssc);  --sc-2: var(--ssc-2); }
+  body[data-sector="railway"]{ --sc: var(--rail); --sc-2: var(--rail-2); }
+  body[data-sector="bank"]   { --sc: var(--bank); --sc-2: var(--bank-2); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.55;
+    background-image:
+      radial-gradient(60% 40% at 0% 0%, color-mix(in srgb, var(--ssc) 16%, transparent), transparent),
+      radial-gradient(50% 40% at 100% 30%, color-mix(in srgb, var(--rail) 12%, transparent), transparent),
+      radial-gradient(60% 40% at 40% 100%, color-mix(in srgb, var(--bank) 12%, transparent), transparent);
+    background-attachment: fixed;
+    transition: background-color .3s, color .3s;
+  }
+  body.lang-en .hi { display: none !important; }
+  body.lang-hi .en { display: none !important; }
+
+  .page { display: none; max-width: 1180px; margin: 0 auto; padding: 1.1rem 1rem 1rem; }
+  .page.active { display: block; animation: enter .35s cubic-bezier(.16,1,.3,1); }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  /* ======== PAGE 1: HOME (icon tile | text | pill) ======== */
+  .home-intro { font-size: .78rem; color: var(--text-3); margin: .1rem .3rem .8rem; font-weight: 600; letter-spacing: .04em; }
+  .home-grid { display: flex; flex-direction: column; gap: .85rem; max-width: 640px; margin: 0 auto; }
+  .sector-tile {
+    --ac: var(--ssc);
+    position: relative; display: flex; align-items: center; gap: .9rem; padding: .95rem .9rem; cursor: pointer;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--ac) 9%, var(--card)), var(--card));
+    border: 1.5px solid color-mix(in srgb, var(--ac) 28%, var(--line)); border-radius: 22px;
+    transition: border-color .25s, box-shadow .25s, transform .15s;
+  }
+  .sector-tile:hover, .sector-tile:focus-visible, .sector-tile:active {
+    border-color: var(--ac); box-shadow: 0 0 0 1px var(--ac), 0 8px 26px color-mix(in srgb, var(--ac) 32%, transparent); outline: 0;
+  }
+  .sector-tile:active { transform: scale(.985); }
+  .tile-ssc { --ac: #60a5fa; } .tile-railway { --ac: #2dd4bf; } .tile-bank { --ac: #fbbf24; }
+  :root[data-theme="light"] .tile-ssc { --ac: #2563eb; } :root[data-theme="light"] .tile-railway { --ac: #0d9488; } :root[data-theme="light"] .tile-bank { --ac: #d97706; }
+  .tile-emblem {
+    width: 58px; height: 58px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 16px;
+    background: color-mix(in srgb, var(--ac) 14%, var(--bg)); border: 1px solid color-mix(in srgb, var(--ac) 40%, transparent);
+  }
+  .tile-body { flex: 1; min-width: 0; }
+  .tile-body h2 { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif; font-weight: 800; font-size: 1.08rem; line-height: 1.25; margin: 0; }
+  .tile-body h2 span { font-family: inherit; }
+  .tile-body p { font-size: .76rem; color: var(--text-2); margin-top: .25rem; line-height: 1.45; }
+  .tile-count { flex: none; font-size: .74rem; font-weight: 800; color: var(--ac); white-space: nowrap;
+    background: color-mix(in srgb, var(--ac) 16%, transparent); padding: .4rem .7rem; border-radius: 12px; }
+
+  /* ======== Site header & footer ======== */
+  .site-header {
+    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+    padding: .55rem .9rem; background: var(--pill); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand b { font-family: var(--serif); font-size: .98rem; color: var(--text); white-space: nowrap; }
+  .brand small { font-size: .6rem; letter-spacing: .14em; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+  .controls { display: flex; align-items: center; gap: .1rem; border: 1px solid var(--line); padding: .15rem; border-radius: 999px; flex: none; }
+  .controls button { border: 0; background: transparent; color: var(--text-2); font-weight: 700; font-size: .7rem; padding: .25rem .6rem; border-radius: 999px; cursor: pointer; }
+  .controls .lang-btn.active { background: var(--text); color: var(--bg); }
+  .controls .theme-btn { font-size: .85rem; padding: .2rem .45rem; }
+  .site-footer { text-align: center; font-size: .7rem; font-weight: 600; letter-spacing: .06em; color: var(--text-3); padding: 1.2rem 1rem 1.6rem; }
+
+  /* ======== Shared: back button & banner ======== */
+  .back-btn {
+    display: inline-flex; align-items: center; gap: .5rem; background: var(--card); color: var(--text);
+    border: 1px solid var(--line); padding: .55rem 1.1rem; border-radius: 999px; font-weight: 700; font-size: .85rem; cursor: pointer; margin-bottom: 1.1rem;
+  }
+  .back-btn:hover { border-color: var(--sc); }
+  .crumbs { font-size: .78rem; color: var(--text-2); margin-bottom: 1rem; font-weight: 600; }
+  .crumbs b { color: var(--sc); }
+
+  .banner {
+    position: relative; overflow: hidden; border-radius: 26px; padding: 1.7rem 1.5rem; color: #fff; margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--sc-2), var(--sc)); box-shadow: var(--shadow); isolation: isolate;
+  }
+  body[data-sector="ssc"] .banner { background: linear-gradient(135deg, #4338ca, #2563eb); }
+  body[data-sector="railway"] .banner { background: linear-gradient(135deg, #047857, #0f766e); }
+  body[data-sector="bank"] .banner { background: linear-gradient(135deg, #b45309, #c2410c); }
+  .banner::after { content: ""; position: absolute; width: 280px; height: 280px; right: -90px; top: -110px; border-radius: 50%; background: rgba(255,255,255,.13); z-index: -1; }
+  .banner-row { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+  .banner-logo { width: 78px; height: 78px; border-radius: 24px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .banner h1 { font-family: var(--serif); font-size: clamp(1.4rem, 4.5vw, 2.2rem); line-height: 1.2; }
+  .banner h1 span { font-family: var(--serif); }
+  .banner p { opacity: .92; font-size: .9rem; margin-top: .3rem; }
+  .banner-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+  .bpill { background: rgba(0,0,0,.26); padding: .3rem .75rem; border-radius: 999px; font-size: .76rem; font-weight: 600; }
+  .bpill b { font-weight: 800; }
+
+  /* ======== PAGE 2: EXAM LIST ======== */
+  .exam-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 1rem; }
+  .exam-row {
+    display: flex; align-items: center; gap: 1rem; background: var(--card); border: 1px solid var(--line);
+    border-left: 5px solid var(--sc); border-radius: 18px; padding: 1.05rem 1.1rem; cursor: pointer;
+    box-shadow: var(--shadow); transition: transform .2s, background .2s;
+  }
+  .exam-row:hover { transform: translateY(-3px); background: var(--card-2); }
+  .exam-row:active { transform: scale(.985); }
+  .row-logo { width: 54px; height: 54px; border-radius: 16px; background: var(--bg-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .row-main { flex: 1; min-width: 0; }
+  .row-main h3 { font-family: var(--serif); font-size: 1.05rem; line-height: 1.25; }
+  .row-main h3 span { font-family: var(--serif); }
+  .row-main p { font-size: .78rem; color: var(--text-2); margin: .2rem 0 .5rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .row-tag { font-size: .68rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; background: var(--bg-2); color: var(--text-2); }
+  .row-tag.main { background: rgba(129,140,248,.2); background: color-mix(in srgb, var(--sc) 20%, transparent); color: var(--sc); }
+  .row-arrow { font-size: 1.4rem; color: var(--sc); font-weight: 800; }
+
+  /* ======== PAGE 3: EXAM DETAIL ======== */
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-bottom: 1.1rem; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: .9rem 1rem; }
+  .stat small { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .7px; color: var(--text-3); font-weight: 800; margin-bottom: .2rem; }
+  .stat div { font-weight: 700; font-size: .9rem; }
+
+  .jump { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .4rem; margin-bottom: 1.2rem; scrollbar-width: none; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump a { white-space: nowrap; text-decoration: none; background: var(--card); border: 1px solid var(--line); color: var(--text); font-size: .8rem; font-weight: 700; padding: .45rem .95rem; border-radius: 999px; cursor: pointer; }
+  .jump a:hover { border-color: var(--sc); color: var(--sc); }
+
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 1.4rem; margin-bottom: 1.2rem; box-shadow: var(--shadow); scroll-margin-top: 4rem; }
+  .block-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.1rem; }
+  .block-head h2 { font-family: var(--serif); font-size: 1.15rem; display: flex; align-items: center; gap: .6rem; }
+  .block-head h2 span { font-family: var(--serif); }
+  .num { width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--sc-2), var(--sc)); color: #fff; font-family: 'Segoe UI', sans-serif; font-weight: 800; font-size: .85rem; display: inline-flex; align-items: center; justify-content: center; }
+  .legend { font-size: .74rem; font-weight: 700; background: var(--hot-bg); border: 1px solid var(--hot-line); color: var(--hot-text); padding: .25rem .7rem; border-radius: 999px; }
+
+  .timeline { position: relative; display: flex; flex-direction: column; gap: .8rem; padding-left: 1.4rem; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .step { position: relative; background: var(--bg-2); border-radius: 14px; padding: .8rem 1rem; }
+  .step::before { content: ""; position: absolute; left: -1.4rem; top: 1.05rem; width: 14px; height: 14px; border-radius: 50%; background: var(--sc); border: 3px solid var(--card); }
+  .step strong { display: block; font-size: .92rem; }
+  .step span { font-size: .8rem; color: var(--text-2); }
+
+  .pattern-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1rem; }
+  .tcard { background: var(--bg-2); border-radius: 16px; padding: 1rem; overflow-x: auto; }
+  .tcard-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: .7rem; }
+  .tcard-head h3 { font-size: .95rem; }
+  .timer { font-size: .7rem; font-weight: 800; padding: .2rem .65rem; border-radius: 999px; background: linear-gradient(135deg, var(--sc-2), var(--sc)); color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; background: var(--card); border-radius: 10px; overflow: hidden; }
+  th, td { padding: .6rem .7rem; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: .68rem; text-transform: uppercase; letter-spacing: .5px; color: var(--text-3); background: var(--bg-2); }
+  tr:last-child td { border-bottom: 0; }
+  .row-total td { font-weight: 800; background: var(--bg-2); color: var(--sc); }
+
+  .syl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1rem; }
+  .subj { background: var(--bg-2); border-radius: 16px; padding: 1.05rem; }
+  .subj-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-bottom: .6rem; margin-bottom: .75rem; border-bottom: 1px dashed var(--line); }
+  .subj-top h3 { font-family: var(--serif); font-size: .98rem; }
+  .badge { font-size: .66rem; font-weight: 800; padding: .2rem .55rem; border-radius: 6px; background: rgba(129,140,248,.2); background: color-mix(in srgb, var(--sc) 20%, transparent); color: var(--sc); white-space: nowrap; }
+  .badge.mains { background: rgba(244,63,94,.16); color: #e11d48; }
+  :root[data-theme="dark"] .badge.mains { color: #fb7185; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chip { font-size: .76rem; padding: .3rem .6rem; border-radius: 8px; background: var(--card); border: 1px solid var(--line); color: var(--text-2); }
+  .chip.imp { background: var(--hot-bg); border-color: var(--hot-line); color: var(--hot-text); font-weight: 600; }
+  .note { margin-top: .8rem; font-size: .8rem; color: var(--text-2); font-style: italic; }
+
+  @media (max-width: 860px) {
+    .stat-grid { grid-template-columns: 1fr; }
+    .exam-list { grid-template-columns: 1fr; }
+    .pattern-grid, .syl-grid { grid-template-columns: 1fr; }
+    .block { padding: 1.1rem; }
+  }
+
+  /* ======== REFINED MINIMAL THEME ======== */
+  :root {
+    --ssc:#8aa4ff; --ssc-2:#6d83e8;
+    --rail:#5fd0b4; --rail-2:#3fb89b;
+    --bank:#f0b865; --bank-2:#e49a4a;
+  }
+  :root[data-theme="light"] {
+    --ssc:#4f63d9; --ssc-2:#6d83e8;
+    --rail:#1f9d82; --rail-2:#3fb89b;
+    --bank:#c98412; --bank-2:#e49a4a;
+  }
+  body {
+    background-image:
+      radial-gradient(50% 30% at 0% 0%, color-mix(in srgb, var(--ssc) 9%, transparent), transparent),
+      radial-gradient(50% 30% at 100% 55%, color-mix(in srgb, var(--rail) 7%, transparent), transparent),
+      radial-gradient(60% 30% at 30% 100%, color-mix(in srgb, var(--bank) 8%, transparent), transparent);
+  }
+
+  /* Plain header & footer (no colour) */
+  .site-header { border-bottom: 1px solid var(--line); }
+  .brand b { color: var(--text); -webkit-text-fill-color: currentColor; background: none; }
+  .brand small { color: var(--text-3); }
+  .controls { border-color: var(--line); }
+  .controls .lang-btn.active { background: var(--text); color: var(--bg); }
+  .site-footer { color: var(--text-3); background: none; -webkit-text-fill-color: currentColor; font-weight: 600; }
+
+  /* ===== Home: bigger, minimal tiles ===== */
+  .home-intro { font-size: .8rem; color: var(--text-3); margin: .3rem .4rem 1.1rem; }
+  .home-grid { gap: 1.25rem; max-width: 680px; }
+  .tile-ssc     { --ac: var(--ssc); }
+  .tile-railway { --ac: var(--rail); }
+  .tile-bank    { --ac: var(--bank); }
+  .sector-tile {
+    padding: 1.7rem 1.4rem; gap: 1.2rem; min-height: 168px; border-radius: 28px;
+    background: color-mix(in srgb, var(--ac) 6%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--ac) 30%, var(--line));
+    box-shadow: none;
+  }
+  .sector-tile:hover, .sector-tile:focus-visible, .sector-tile:active {
+    border-color: var(--ac); box-shadow: 0 10px 30px color-mix(in srgb, var(--ac) 18%, transparent);
+  }
+  .tile-emblem { width: 82px; height: 82px; border-radius: 24px; background: color-mix(in srgb, var(--ac) 12%, var(--bg)); border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent); box-shadow: none; }
+  .tile-emblem svg { width: 60px; height: 60px; }
+  .tile-body h2 { font-size: 1.4rem; color: var(--text); background: none; -webkit-text-fill-color: currentColor; letter-spacing: -.01em; }
+  .tile-body p { font-size: .86rem; margin-top: .4rem; line-height: 1.55; }
+  .tile-count { font-size: .82rem; padding: .55rem .9rem; border-radius: 14px; background: color-mix(in srgb, var(--ac) 14%, transparent); }
+
+  /* ===== Inner pages: calm, one accent per sector ===== */
+  .back-btn { border-color: var(--line); }
+  .back-btn:hover { border-color: var(--sc); }
+  body[data-sector="ssc"] .banner { background: linear-gradient(135deg,#3b4a9e,#4a63c9); }
+  body[data-sector="railway"] .banner { background: linear-gradient(135deg,#126b5a,#1f8a74); }
+  body[data-sector="bank"] .banner { background: linear-gradient(135deg,#8a5a14,#b0711f); }
+  .banner { box-shadow: none; }
+
+  .exam-row { background: var(--card); box-shadow: none; }
+  .exam-row:hover { background: color-mix(in srgb, var(--sc) 7%, var(--card)); }
+  .row-logo { background: color-mix(in srgb, var(--sc) 10%, var(--bg-2)); }
+
+  .stat { background: var(--card); border: 1px solid var(--line); }
+  .stat small { color: var(--sc); }
+
+  .jump a { background: var(--card); border: 1px solid var(--line); color: var(--text-2); }
+  .jump a:hover { border-color: var(--sc); color: var(--sc); background: color-mix(in srgb, var(--sc) 8%, var(--card)); }
+
+  .block { background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+  .block-head h2 { color: var(--text); }
+  .num { background: var(--sc); color: #fff; }
+
+  .step { background: var(--bg-2); border-left: 3px solid color-mix(in srgb, var(--sc) 60%, transparent); }
+  .step::before { background: var(--sc); }
+  .step strong { color: var(--text); }
+
+  .tcard { background: var(--bg-2); border: 1px solid var(--line); }
+  .tcard-head h3 { color: var(--text); }
+  .timer { background: color-mix(in srgb, var(--sc) 18%, transparent); color: var(--sc); }
+  th { background: var(--bg-2); color: var(--text-3); }
+  tbody tr.row-total td { background: color-mix(in srgb, var(--sc) 12%, var(--bg-2)); color: var(--sc); }
+
+  .subj { background: var(--bg-2); border: 1px solid var(--line); }
+  .subj-top { border-bottom: 1px dashed var(--line); }
+  .subj-top h3 { color: var(--text); }
+  .badge { background: color-mix(in srgb, var(--sc) 16%, transparent); color: var(--sc); }
+  .chip { background: var(--card); border: 1px solid var(--line); color: var(--text-2); }
+  .chip.imp { background: var(--hot-bg); border-color: var(--hot-line); color: var(--hot-text); }
+  .note { color: var(--text-2); }
+
+  /* ======== INNER SECTIONS: COLOUR GRADING (main screen untouched) ======== */
+  body[data-sector="ssc"]     { --g1:#6366f1; --g2:#8b5cf6; --g3:#3b82f6; --g4:#0ea5e9; --g5:#14b8a6; }
+  body[data-sector="railway"] { --g1:#10b981; --g2:#14b8a6; --g3:#06b6d4; --g4:#84cc16; --g5:#22c55e; }
+  body[data-sector="bank"]    { --g1:#f59e0b; --g2:#f97316; --g3:#ef4444; --g4:#ec4899; --g5:#eab308; }
+  :root[data-theme="light"] body[data-sector="ssc"]     { --g1:#4f46e5; --g2:#7c3aed; --g3:#2563eb; --g4:#0284c7; --g5:#0d9488; }
+  :root[data-theme="light"] body[data-sector="railway"] { --g1:#059669; --g2:#0d9488; --g3:#0891b2; --g4:#65a30d; --g5:#16a34a; }
+  :root[data-theme="light"] body[data-sector="bank"]    { --g1:#d97706; --g2:#ea580c; --g3:#dc2626; --g4:#db2777; --g5:#ca8a04; }
+
+  #page-sector .banner, #page-exam .banner { background: linear-gradient(120deg, var(--g1), var(--g2) 45%, var(--g3) 75%, var(--g4)) !important; box-shadow: 0 14px 34px color-mix(in srgb, var(--g1) 30%, transparent); }
+  #page-sector .back-btn, #page-exam .back-btn { border-color: color-mix(in srgb, var(--g1) 50%, var(--line)); color: var(--g1); background: color-mix(in srgb, var(--g1) 8%, var(--card)); }
+
+  /* sector list rows */
+  #page-sector .exam-row:nth-child(5n+1) { --k: var(--g1); } #page-sector .exam-row:nth-child(5n+2) { --k: var(--g2); }
+  #page-sector .exam-row:nth-child(5n+3) { --k: var(--g3); } #page-sector .exam-row:nth-child(5n+4) { --k: var(--g4); }
+  #page-sector .exam-row:nth-child(5n+5) { --k: var(--g5); }
+  #page-sector .exam-row { border-left-color: var(--k); background: linear-gradient(120deg, color-mix(in srgb, var(--k) 14%, var(--card)), var(--card) 65%); }
+  #page-sector .exam-row:hover { background: linear-gradient(120deg, color-mix(in srgb, var(--k) 22%, var(--card)), var(--card) 70%); }
+  #page-sector .row-logo { background: color-mix(in srgb, var(--k) 18%, var(--bg-2)); }
+  #page-sector .row-main h3 { color: var(--k); }
+  #page-sector .row-tag.main { background: color-mix(in srgb, var(--k) 20%, transparent); color: var(--k); }
+  #page-sector .row-arrow { color: var(--k); }
+
+  /* stat cards */
+  #page-exam .stat:nth-child(1) { --k: var(--g1); } #page-exam .stat:nth-child(2) { --k: var(--g2); } #page-exam .stat:nth-child(3) { --k: var(--g3); }
+  #page-exam .stat { border: 1px solid color-mix(in srgb, var(--k) 35%, var(--line)); border-top: 4px solid var(--k); background: linear-gradient(170deg, color-mix(in srgb, var(--k) 16%, var(--card)), var(--card) 70%); }
+  #page-exam .stat small { color: var(--k); }
+
+  /* jump pills */
+  #page-exam .jump a:nth-child(1) { --k: var(--g1); } #page-exam .jump a:nth-child(2) { --k: var(--g2); }
+  #page-exam .jump a:nth-child(3) { --k: var(--g3); } #page-exam .jump a:nth-child(4) { --k: var(--g4); } #page-exam .jump a:nth-child(5) { --k: var(--g5); }
+  #page-exam .jump a { color: var(--k); border-color: color-mix(in srgb, var(--k) 55%, var(--line)); background: color-mix(in srgb, var(--k) 10%, var(--card)); }
+  #page-exam .jump a:hover { background: var(--k); color: #fff; }
+
+  /* section blocks */
+  #page-exam #sec-stages { --k: var(--g1); } #page-exam #sec-selection { --k: var(--g2); } #page-exam #sec-pattern { --k: var(--g3); }
+  #page-exam #sec-syllabus { --k: var(--g4); } #page-exam #sec-cutoff { --k: var(--g5); }
+  #page-exam .block { border: 1px solid color-mix(in srgb, var(--k) 30%, var(--line)); border-top: 5px solid var(--k); background: linear-gradient(180deg, color-mix(in srgb, var(--k) 10%, var(--card)), var(--card) 35%); }
+  #page-exam .block-head h2 { color: var(--k); }
+  #page-exam .num { background: linear-gradient(135deg, var(--k), color-mix(in srgb, var(--k) 55%, #fff)); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--k) 40%, transparent); }
+
+  /* stages timeline */
+  #page-exam .step:nth-child(5n+1) { --c: var(--g1); } #page-exam .step:nth-child(5n+2) { --c: var(--g2); }
+  #page-exam .step:nth-child(5n+3) { --c: var(--g3); } #page-exam .step:nth-child(5n+4) { --c: var(--g4); } #page-exam .step:nth-child(5n+5) { --c: var(--g5); }
+  #page-exam .step { border-left: 4px solid var(--c); background: linear-gradient(100deg, color-mix(in srgb, var(--c) 14%, var(--bg-2)), var(--bg-2) 70%); }
+  #page-exam .step::before { background: var(--c); }
+  #page-exam .step strong { color: var(--c); }
+  #page-exam .timeline::before { background: linear-gradient(var(--g1), var(--g3), var(--g5)); }
+
+  /* selection flow */
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: .85rem; }
+  .fstep { --c: var(--g1); position: relative; border-radius: 16px; padding: 1rem; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line));
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 16%, var(--bg-2)), var(--bg-2) 75%); }
+  .fstep[data-t="q"] { --c: var(--g3); } .fstep[data-t="m"] { --c: var(--g1); } .fstep[data-t="p"] { --c: var(--g4); }
+  .fstep[data-t="s"] { --c: var(--g5); } .fstep[data-t="d"] { --c: var(--g2); }
+  .fstep-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
+  .fnum { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: .8rem; color: #fff; background: var(--c); }
+  .ftag { font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .2rem .55rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+  .fstep h4 { font-size: .95rem; margin-bottom: .3rem; color: var(--c); }
+  .fstep p { font-size: .8rem; color: var(--text-2); line-height: 1.5; }
+  .final-box { margin-top: 1rem; border-radius: 16px; padding: 1rem 1.1rem; color: #fff; background: linear-gradient(120deg, var(--g1), var(--g2) 55%, var(--g3)); box-shadow: 0 10px 24px color-mix(in srgb, var(--g1) 30%, transparent); }
+  .final-box b { font-size: .9rem; display: block; margin-bottom: .25rem; }
+  .final-box p { font-size: .85rem; line-height: 1.55; opacity: .96; }
+  .key-box { margin-top: .75rem; border-radius: 14px; padding: .8rem 1rem; font-size: .82rem; color: var(--hot-text); background: var(--hot-bg); border: 1px dashed var(--hot-line); }
+
+  /* pattern + cutoff tables */
+  #page-exam .tcard:nth-child(4n+1) { --c: var(--g3); } #page-exam .tcard:nth-child(4n+2) { --c: var(--g1); }
+  #page-exam .tcard:nth-child(4n+3) { --c: var(--g5); } #page-exam .tcard:nth-child(4n+4) { --c: var(--g2); }
+  #page-exam .tcard { border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); background: color-mix(in srgb, var(--c) 6%, var(--bg-2)); }
+  #page-exam .tcard-head h3 { color: var(--c); }
+  #page-exam .timer { background: linear-gradient(120deg, var(--c), color-mix(in srgb, var(--c) 55%, #fff)); color: #fff; }
+  #page-exam th { background: linear-gradient(120deg, var(--c), color-mix(in srgb, var(--c) 60%, #000)); color: #fff; }
+  #page-exam tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--c) 8%, transparent); }
+  #page-exam tbody tr.row-total td { background: color-mix(in srgb, var(--c) 22%, var(--bg-2)); color: var(--c); }
+  #page-exam #sec-cutoff .tcard { --c: var(--g5); }
+  #page-exam #sec-cutoff td:first-child { color: var(--g5); }
+  #page-exam #sec-cutoff td:nth-child(2) { color: var(--g1); font-weight: 700; }
+  #page-exam .note { color: var(--text-2); }
+
+  /* syllabus */
+  #page-exam .subj:nth-child(5n+1) { --c: var(--g1); } #page-exam .subj:nth-child(5n+2) { --c: var(--g2); }
+  #page-exam .subj:nth-child(5n+3) { --c: var(--g3); } #page-exam .subj:nth-child(5n+4) { --c: var(--g4); } #page-exam .subj:nth-child(5n+5) { --c: var(--g5); }
+  #page-exam .subj { border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); border-top: 4px solid var(--c); background: linear-gradient(165deg, color-mix(in srgb, var(--c) 13%, var(--bg-2)), var(--bg-2) 70%); }
+  #page-exam .subj-top { border-bottom-color: color-mix(in srgb, var(--c) 45%, transparent); }
+  #page-exam .subj-top h3 { color: var(--c); }
+  #page-exam .badge { background: color-mix(in srgb, var(--c) 22%, transparent); color: var(--c); }
+  #page-exam .badge.mains { background: rgba(244,63,94,.16); color: #e11d48; }
+  :root[data-theme="dark"] #page-exam .badge.mains { color: #fb7185; }
+  #page-exam .chip { border-color: color-mix(in srgb, var(--c) 30%, var(--line)); background: color-mix(in srgb, var(--c) 7%, var(--card)); }
+  #page-exam .chip.imp { background: var(--hot-bg); border-color: var(--hot-line); color: var(--hot-text); }
+
+  /* ===== Fix: clean corners (no crescent border) + roomier tables ===== */
+  #page-exam .block, #page-exam .subj, #page-exam .stat { position: relative; overflow: hidden; border-top-width: 1px; }
+  #page-exam .block::before, #page-exam .subj::before, #page-exam .stat::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--k, var(--c)); pointer-events: none; }
+  #page-exam .subj::before, #page-exam .stat::before { height: 4px; }
+  #page-exam .block { padding-top: 1.6rem; }
+  #page-exam .subj { padding-top: 1.25rem; }
+  .tcard table { border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; }
+  .tcard th:first-child, .tcard td:first-child { min-width: 128px; }
+  .tcard td:nth-child(2), .tcard td:nth-child(3), .tcard th:nth-child(2), .tcard th:nth-child(3) { white-space: nowrap; }
+  @media (max-width: 860px) {
+    #page-exam .block { padding: 1.5rem .7rem 1rem; border-radius: 20px; }
+    #page-exam .tcard { padding: .5rem; border-radius: 14px; }
+    .tcard th, .tcard td { padding: .55rem .45rem; font-size: .78rem; }
+    .tcard th { font-size: .62rem; }
+    .tcard-head { padding: .2rem .25rem; }
+    #page-exam .subj { padding-left: .8rem; padding-right: .8rem; }
+  }
+
+  /* ============================================================
+     PALETTE V2 — clean, curated colours for inner pages only
+     (blue • violet • teal • amber • rose • emerald)
+     ============================================================ */
+  #page-sector, #page-exam {
+    --c1:#2563eb; --c2:#7c3aed; --c3:#0d9488; --c4:#d97706; --c5:#e11d48; --c6:#059669;
+    --s0:#334155; --s1:#2563eb; --s2:#7c3aed; --s3:#0d9488; --s4:#d97706; --s5:#e11d48; --s6:#059669;
+    --surf:#f3f5fa;
+  }
+  :root[data-theme="dark"] #page-sector, :root[data-theme="dark"] #page-exam {
+    --c1:#60a5fa; --c2:#a78bfa; --c3:#2dd4bf; --c4:#fbbf24; --c5:#fb7185; --c6:#34d399;
+    --s0:#334155; --surf:var(--bg-2);
+  }
+  body[data-sector="ssc"]     { --bn1:#1d4ed8; --bn2:#4f46e5; --bn3:#7c3aed; }
+  body[data-sector="railway"] { --bn1:#047857; --bn2:#0d9488; --bn3:#0891b2; }
+  body[data-sector="bank"]    { --bn1:#b45309; --bn2:#ea580c; --bn3:#e11d48; }
+
+  /* banners & back button */
+  body #page-sector .banner, body #page-exam .banner { background: linear-gradient(120deg, var(--bn1), var(--bn2) 55%, var(--bn3)) !important; box-shadow: 0 12px 30px color-mix(in srgb, var(--bn2) 28%, transparent); }
+  body #page-sector .back-btn, body #page-exam .back-btn { color: var(--text); background: var(--card); border: 1px solid var(--line); }
+  body #page-sector .back-btn:hover, body #page-exam .back-btn:hover { border-color: var(--bn2); color: var(--bn2); }
+
+  /* sector page: every exam row gets its own colour */
+  body #page-sector .exam-row:nth-child(6n+1) { --k: var(--c1); } body #page-sector .exam-row:nth-child(6n+2) { --k: var(--c2); }
+  body #page-sector .exam-row:nth-child(6n+3) { --k: var(--c3); } body #page-sector .exam-row:nth-child(6n+4) { --k: var(--c4); }
+  body #page-sector .exam-row:nth-child(6n+5) { --k: var(--c5); } body #page-sector .exam-row:nth-child(6n+6) { --k: var(--c6); }
+  body #page-sector .exam-row { background: color-mix(in srgb, var(--k) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--k) 25%, var(--line)); border-left: 5px solid var(--k); }
+  body #page-sector .exam-row:hover { background: color-mix(in srgb, var(--k) 12%, var(--card)); }
+  body #page-sector .row-logo { background: color-mix(in srgb, var(--k) 14%, var(--card)); }
+  body #page-sector .row-main h3 { color: var(--text); }
+  body #page-sector .row-tag { background: color-mix(in srgb, var(--k) 8%, var(--card)); color: var(--text-2); }
+  body #page-sector .row-tag.main { background: color-mix(in srgb, var(--k) 16%, var(--card)); color: var(--k); }
+  body #page-sector .row-arrow { color: var(--k); }
+
+  /* stat cards */
+  body #page-exam .stat:nth-child(1) { --k: var(--c1); --ks: var(--s1); }
+  body #page-exam .stat:nth-child(2) { --k: var(--c2); --ks: var(--s2); }
+  body #page-exam .stat:nth-child(3) { --k: var(--c5); --ks: var(--s5); }
+  body #page-exam .stat { background: color-mix(in srgb, var(--k) 7%, var(--card)); border: 1px solid color-mix(in srgb, var(--k) 25%, var(--line)); border-top-width: 1px; }
+  body #page-exam .stat::before { background: var(--ks); }
+  body #page-exam .stat small { color: var(--k); }
+
+  /* jump pills = same colours as their sections */
+  body #page-exam .jump a:nth-child(1) { --k: var(--c1); --ks: var(--s1); } body #page-exam .jump a:nth-child(2) { --k: var(--c2); --ks: var(--s2); }
+  body #page-exam .jump a:nth-child(3) { --k: var(--c3); --ks: var(--s3); } body #page-exam .jump a:nth-child(4) { --k: var(--c4); --ks: var(--s4); }
+  body #page-exam .jump a:nth-child(5) { --k: var(--c5); --ks: var(--s5); }
+  body #page-exam .jump a { color: var(--k); background: color-mix(in srgb, var(--k) 9%, var(--card)); border: 1px solid color-mix(in srgb, var(--k) 40%, var(--line)); }
+  body #page-exam .jump a:hover { background: var(--ks); border-color: var(--ks); color: #fff; }
+
+  /* section blocks: one colour each */
+  body #page-exam #sec-stages    { --k: var(--c1); --ks: var(--s1); }
+  body #page-exam #sec-selection { --k: var(--c2); --ks: var(--s2); }
+  body #page-exam #sec-pattern   { --k: var(--c3); --ks: var(--s3); }
+  body #page-exam #sec-syllabus  { --k: var(--c4); --ks: var(--s4); }
+  body #page-exam #sec-cutoff    { --k: var(--c5); --ks: var(--s5); }
+  body #page-exam .block { background: linear-gradient(180deg, color-mix(in srgb, var(--k) 8%, var(--card)), var(--card) 45%); border: 1px solid color-mix(in srgb, var(--k) 28%, var(--line)); border-top-width: 1px; }
+  body #page-exam .block::before { background: var(--ks); }
+  body #page-exam .block-head h2 { color: var(--k); }
+  body #page-exam .num { background: var(--ks); color: #fff; box-shadow: 0 4px 10px color-mix(in srgb, var(--ks) 35%, transparent); }
+
+  /* stage timeline */
+  body #page-exam .step:nth-child(5n+1) { --c: var(--c1); --cs: var(--s1); } body #page-exam .step:nth-child(5n+2) { --c: var(--c2); --cs: var(--s2); }
+  body #page-exam .step:nth-child(5n+3) { --c: var(--c3); --cs: var(--s3); } body #page-exam .step:nth-child(5n+4) { --c: var(--c4); --cs: var(--s4); }
+  body #page-exam .step:nth-child(5n+5) { --c: var(--c5); --cs: var(--s5); }
+  body #page-exam .step { background: color-mix(in srgb, var(--c) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--line)); border-left: 4px solid var(--cs); }
+  body #page-exam .step::before { background: var(--cs); }
+  body #page-exam .step strong { color: var(--c); }
+  body #page-exam .timeline::before { background: var(--line); }
+
+  /* selection flow: colour by step type */
+  .fstep { --c: var(--c1); --cs: var(--s1); background: color-mix(in srgb, var(--c) 8%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line)); }
+  .fstep[data-t="q"] { --c: var(--c1); --cs: var(--s1); }
+  .fstep[data-t="m"] { --c: var(--c2); --cs: var(--s2); }
+  .fstep[data-t="p"] { --c: var(--c4); --cs: var(--s4); }
+  .fstep[data-t="s"] { --c: var(--c6); --cs: var(--s6); }
+  .fstep[data-t="d"] { --c: var(--text-2); --cs: #64748b; }
+  .fnum { background: var(--cs); } .fstep h4 { color: var(--c); } .ftag { color: var(--c); background: color-mix(in srgb, var(--c) 14%, var(--card)); }
+  .final-box { background: linear-gradient(120deg, var(--bn1), var(--bn2) 60%, var(--bn3)); box-shadow: 0 10px 24px color-mix(in srgb, var(--bn2) 28%, transparent); }
+
+  /* tables: a colour per column */
+  body #page-exam .tcard { background: var(--card); border: 1px solid var(--line); }
+  body #page-exam .tcard-head h3 { color: var(--text); }
+  body #page-exam .timer { background: var(--ks); color: #fff; }
+  body #page-exam th { color: #fff; background: var(--s0); }
+  body #page-exam th:nth-child(2) { background: var(--s1); } body #page-exam th:nth-child(3) { background: var(--s6); }
+  body #page-exam th:nth-child(4) { background: var(--s4); } body #page-exam th:nth-child(5) { background: var(--s2); }
+  body #page-exam td:nth-child(2) { color: var(--c1); font-weight: 700; } body #page-exam td:nth-child(3) { color: var(--c6); font-weight: 700; }
+  body #page-exam td:nth-child(4) { color: var(--c4); font-weight: 700; } body #page-exam td:nth-child(5) { color: var(--c2); font-weight: 700; }
+  body #page-exam tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--k) 5%, var(--card)); }
+  body #page-exam tbody tr.row-total td:nth-child(n) { background: color-mix(in srgb, var(--k) 16%, var(--card)); color: var(--k); font-weight: 800; }
+
+  /* cutoff table: UR / OBC / EWS / SC / ST each with own colour */
+  body #page-exam #sec-cutoff th:nth-child(1) { background: var(--s0); }
+  body #page-exam #sec-cutoff th:nth-child(2) { background: var(--s1); } body #page-exam #sec-cutoff th:nth-child(3) { background: var(--s4); }
+  body #page-exam #sec-cutoff th:nth-child(4) { background: var(--s3); } body #page-exam #sec-cutoff th:nth-child(5) { background: var(--s2); }
+  body #page-exam #sec-cutoff th:nth-child(6) { background: var(--s5); }
+  body #page-exam #sec-cutoff td:first-child { color: var(--text); }
+  body #page-exam #sec-cutoff td:nth-child(2) { color: var(--c1); } body #page-exam #sec-cutoff td:nth-child(3) { color: var(--c4); }
+  body #page-exam #sec-cutoff td:nth-child(4) { color: var(--c3); } body #page-exam #sec-cutoff td:nth-child(5) { color: var(--c2); }
+  body #page-exam #sec-cutoff td:nth-child(6) { color: var(--c5); }
+  body #page-exam #sec-cutoff td:nth-child(n+2) { font-weight: 700; }
+  body #page-exam .note { color: var(--text-2); }
+
+  /* syllabus: six colours across subjects */
+  body #page-exam .subj:nth-child(6n+1) { --c: var(--c1); --cs: var(--s1); } body #page-exam .subj:nth-child(6n+2) { --c: var(--c2); --cs: var(--s2); }
+  body #page-exam .subj:nth-child(6n+3) { --c: var(--c3); --cs: var(--s3); } body #page-exam .subj:nth-child(6n+4) { --c: var(--c4); --cs: var(--s4); }
+  body #page-exam .subj:nth-child(6n+5) { --c: var(--c5); --cs: var(--s5); } body #page-exam .subj:nth-child(6n+6) { --c: var(--c6); --cs: var(--s6); }
+  body #page-exam .subj { --k: var(--cs); background: color-mix(in srgb, var(--c) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--c) 26%, var(--line)); border-top-width: 1px; }
+  body #page-exam .subj::before { background: var(--cs); }
+  body #page-exam .subj-top h3 { color: var(--c); }
+  body #page-exam .subj-top { border-bottom: 1px dashed color-mix(in srgb, var(--c) 40%, var(--line)); }
+  body #page-exam .badge { background: color-mix(in srgb, var(--c) 15%, var(--card)); color: var(--c); }
+  body #page-exam .badge.mains { background: color-mix(in srgb, var(--c5) 15%, var(--card)); color: var(--c5); }
+  body #page-exam .chip { background: var(--card); border: 1px solid color-mix(in srgb, var(--c) 22%, var(--line)); color: var(--text-2); }
+  body #page-exam .chip.imp { background: color-mix(in srgb, var(--c) 14%, var(--card)); border-color: color-mix(in srgb, var(--c) 45%, var(--line)); color: var(--text); font-weight: 600; }
+  body #page-exam .legend { background: var(--card); color: var(--text-2); border: 1px solid var(--line); }
+  .tcard th:first-child, .tcard td:first-child { min-width: 110px; }
+  .tcard td:nth-child(4), .tcard th:nth-child(4) { white-space: nowrap; }
+
+  /* wrapping fixes for long text cells and narrow screens */
+  .tcard td.txt { white-space: normal !important; min-width: 130px; font-weight: 600 !important; }
+  .tcard td { overflow-wrap: anywhere; }
+  @media (max-width: 860px) {
+    .tcard th:first-child, .tcard td:first-child { min-width: 76px; }
+    .tcard th, .tcard td { padding: .5rem .22rem; font-size: .7rem; }
+    .tcard th { font-size: .56rem; letter-spacing: 0; }
+    .tcard td:nth-child(n+2):not(.txt) { white-space: nowrap; }
+  }
+
+  /* overview grid (Station Master) */
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: .7rem; margin-bottom: 1.1rem; }
+  .info { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: .7rem .9rem; }
+  .info small { display: block; font-size: .64rem; text-transform: uppercase; letter-spacing: .6px; font-weight: 800; color: var(--text-3); margin-bottom: .15rem; }
+  .info div { font-size: .85rem; font-weight: 700; color: var(--text); }
+
+  /* ===== Most-repeated topics: one fixed highlight colour in every subject ===== */
+  :root { --rep-bg: rgba(251,146,60,.20); --rep-line: #fb923c; --rep-text: #ffedd5; --rep-star: #fdba74; }
+  :root[data-theme="light"] { --rep-bg: #ffedd5; --rep-line: #ea580c; --rep-text: #7c2d12; --rep-star: #ea580c; }
+  body #page-exam .chip.imp {
+    background: var(--rep-bg); border: 1.5px solid var(--rep-line); color: var(--rep-text); font-weight: 700;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--rep-line) 25%, transparent), 0 2px 10px color-mix(in srgb, var(--rep-line) 28%, transparent);
+  }
+  body #page-exam .legend { display: inline-flex; align-items: center; gap: .4rem; background: var(--rep-bg); border: 1.5px solid var(--rep-line); color: var(--rep-text); }
+  .legend .sw { width: .7rem; height: .7rem; border-radius: 3px; background: var(--rep-line); display: inline-block; }
+
+  /* ===== PAY, AGE & ELIGIBILITY section ===== */
+  body #page-exam #sec-eligibility { --k: var(--c6); --ks: var(--s6); }
+  body #page-exam .jump a:nth-child(1) { --k: var(--c6); --ks: var(--s6); }
+  body #page-exam .jump a:nth-child(2) { --k: var(--c1); --ks: var(--s1); }
+  body #page-exam .jump a:nth-child(3) { --k: var(--c2); --ks: var(--s2); }
+  body #page-exam .jump a:nth-child(4) { --k: var(--c3); --ks: var(--s3); }
+  body #page-exam .jump a:nth-child(5) { --k: var(--c4); --ks: var(--s4); }
+  body #page-exam .jump a:nth-child(6) { --k: var(--c5); --ks: var(--s5); }
+  .sub-h { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--k, var(--sc)); margin: 1.2rem 0 .6rem; display: flex; align-items: center; gap: .5rem; }
+  .sub-h:first-of-type { margin-top: 0; }
+  .sub-h::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--k, var(--sc)) 30%, var(--line)); }
+  .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: .8rem; }
+  .pay-card { display: flex; align-items: stretch; gap: .85rem; border-radius: 16px; padding: .85rem; border: 1px solid color-mix(in srgb, var(--c6) 35%, var(--line));
+    background: linear-gradient(150deg, color-mix(in srgb, var(--c6) 14%, var(--card)), var(--card) 75%); }
+  .pay-lvl { flex: none; width: 62px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: linear-gradient(135deg, var(--s6), color-mix(in srgb, var(--s6) 60%, #000)); color: #fff; font-weight: 800; font-size: .66rem; line-height: 1.2; padding: .4rem .2rem; letter-spacing: .03em; }
+  .pay-lvl b { display: block; font-size: 1.15rem; }
+  .pay-main { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .pay-main b { font-size: .88rem; color: var(--text); }
+  .pay-main .amt { font-size: 1.02rem; font-weight: 800; color: var(--c6); margin-top: .15rem; }
+  .pay-main small { font-size: .72rem; color: var(--text-2); margin-top: .1rem; }
+  .perk-line { margin-top: .75rem; font-size: .8rem; color: var(--text-2); background: color-mix(in srgb, var(--c6) 9%, var(--card)); border: 1px dashed color-mix(in srgb, var(--c6) 45%, var(--line)); border-radius: 12px; padding: .6rem .85rem; }
+  .age-wrap { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 1rem; align-items: stretch; }
+  .age-card { border-radius: 18px; padding: 1.1rem; text-align: center; color: #fff; display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(135deg, var(--bn1), var(--bn2) 60%, var(--bn3)); }
+  .age-card small { font-size: .68rem; letter-spacing: .12em; font-weight: 800; opacity: .85; text-transform: uppercase; }
+  .age-card .big { font-size: 1.9rem; font-weight: 800; line-height: 1.15; margin: .2rem 0; }
+  .age-card span { font-size: .76rem; opacity: .92; }
+  .rchips { display: flex; flex-wrap: wrap; gap: .5rem; align-content: flex-start; }
+  .rchip { font-size: .78rem; padding: .45rem .75rem; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); color: var(--text-2); }
+  .rchip b { color: var(--text); margin-right: .25rem; }
+  .rchip i { font-style: normal; font-weight: 800; color: var(--c6); }
+  .min-note { margin-top: .6rem; font-size: .78rem; color: var(--text-2); }
+  .pts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: .7rem; }
+  .pts { border-radius: 14px; padding: .75rem .9rem; background: var(--bg-2); border: 1px solid var(--line); border-left: 4px solid var(--c6); }
+  .pts small { display: block; font-size: .64rem; text-transform: uppercase; letter-spacing: .6px; font-weight: 800; color: var(--c6); margin-bottom: .15rem; }
+  .pts div { font-size: .83rem; font-weight: 600; color: var(--text); }
+  .info-grid.fact .info { border-left: 4px solid var(--c4); }
+  .info-grid.fact .info small { color: var(--c4); }
+  .elig-tcard { margin-top: .2rem; }
+  @media (max-width: 860px) { .age-wrap { grid-template-columns: 1fr; } .pay-lvl { width: 56px; } }
+  .row-tag.pay { background: color-mix(in srgb, var(--c6) 14%, var(--card)); color: var(--c6); font-weight: 800; }
+  .row-tag.age { background: color-mix(in srgb, var(--c4) 14%, var(--card)); color: var(--c4); font-weight: 800; }
+  .bpill.gold { background: rgba(255,255,255,.92); color: #14532d; }
+  /* 6th column (ST) colour for eligibility tables */
+  body #page-exam .elig-tcard th:nth-child(6) { background: var(--s5); }
+  body #page-exam .elig-tcard td:nth-child(6) { color: var(--c5); font-weight: 700; }
+  .pay-lvl { min-width: 62px; overflow-wrap: anywhere; }
+  .pay-lvl b { font-size: 1.05rem; }
+</style>
+</head>
+<body class="lang-en" data-sector="ssc">
+
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-ssc" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" stroke-width="2.5"/>
+    <circle cx="32" cy="20" r="5.5" fill="none" stroke="#f59e0b" stroke-width="1.6"/>
+    <line x1="32" y1="14.5" x2="32" y2="25.5" stroke="#f59e0b" stroke-width="1.2"/>
+    <line x1="26.5" y1="20" x2="37.5" y2="20" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="32" y="39" text-anchor="middle" style="fill:var(--icon-text)" font-size="13.5" font-weight="900" letter-spacing="1">SSC</text>
+    <text x="32" y="48" text-anchor="middle" fill="#3b82f6" font-size="5.5" font-weight="700">GOVT OF INDIA</text>
+  </symbol>
+  <symbol id="icon-railway" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="2.5"/>
+    <rect x="22" y="14" width="20" height="23" rx="4" fill="#10b981" stroke="#ecfdf5" stroke-width="1.5"/>
+    <rect x="25" y="17" width="14" height="7" rx="1.5" fill="#064e3b"/>
+    <circle cx="26.5" cy="30" r="2" fill="#fde047"/>
+    <circle cx="37.5" cy="30" r="2" fill="#fde047"/>
+    <line x1="25" y1="38" x2="18" y2="51" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="39" y1="38" x2="46" y2="51" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="20" y1="43" x2="44" y2="43" stroke="#a8a29e" stroke-width="1.8"/>
+    <line x1="18" y1="48" x2="46" y2="48" stroke="#a8a29e" stroke-width="1.8"/>
+  </symbol>
+  <symbol id="icon-bank" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2.5"/>
+    <polygon points="32,12 14,22 50,22" fill="#f59e0b"/>
+    <rect x="18" y="25" width="4.5" height="16" rx="1" fill="#d97706"/>
+    <rect x="29.7" y="25" width="4.5" height="16" rx="1" fill="#d97706"/>
+    <rect x="41.5" y="25" width="4.5" height="16" rx="1" fill="#d97706"/>
+    <circle cx="32" cy="33" r="7.5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="32" y="36.8" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">₹</text>
+    <rect x="14" y="43" width="36" height="4" rx="1.5" fill="#f59e0b"/>
+  </symbol>
+  <symbol id="icon-sbi" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="rgba(37,99,235,0.18)" stroke="#0ea5e9" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="18" fill="#0284c7"/>
+    <circle cx="32" cy="27" r="4.5" fill="#ffffff"/>
+    <rect x="30.2" y="30" width="3.6" height="20" fill="#ffffff"/>
+  </symbol>
+  <symbol id="icon-insurance" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="rgba(168,85,247,0.18)" stroke="#a855f7" stroke-width="2.5"/>
+    <path d="M32 13 L48 20 V33 C48 43 40 49 32 52 C24 49 16 43 16 33 V20 Z" fill="rgba(168,85,247,0.25)" stroke="#c084fc" stroke-width="2"/>
+    <path d="M25 32 L30 37 L40 26" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="site-header">
+  <div class="brand"><b>Know your exams</b><small>BY MOHIT'S SPACE</small></div>
+  <div class="controls">
+    <button class="lang-btn active" id="btn-en" onclick="setLanguage('en')">English</button>
+    <button class="lang-btn" id="btn-hi" onclick="setLanguage('hi')">हिंदी</button>
+    <button class="theme-btn" id="btn-theme" onclick="toggleTheme()" aria-label="Toggle theme">☀️</button>
+  </div>
+</header>
+
+<!-- PAGE 1: HOME -->
+<div id="page-home" class="page active">
+  <p class="home-intro"><span class="en">Choose a category</span><span class="hi">श्रेणी चुनें</span></p>
+  <div class="home-grid" id="home-grid"></div>
+</div>
+
+<!-- PAGE 2: SECTOR EXAM LIST -->
+<div id="page-sector" class="page"></div>
+
+<!-- PAGE 3: EXAM DETAIL -->
+<div id="page-exam" class="page"></div>
+
+<footer class="site-footer">© MOHIT'S SPACE</footer>
+
+<script>
+const EXAM_DATA = [
+  /* ==================== SSC EXAMS (7) ==================== */
+  {
+    id: "ssc-cgl",
+    sector: "ssc",
+    icon: "icon-ssc",
+    tag: "Graduate Level",
+    titleEn: "SSC CGL (Combined Graduate Level)",
+    titleHi: "SSC CGL (संयुक्त स्नातक स्तरीय परीक्षा)",
+    subEn: "ASO (CSS/MEA/Railways), Income Tax & GST Inspector, Auditor, Accountant, JSO",
+    subHi: "ASO, इनकम टैक्स व GST इंस्पेक्टर, ऑडिटर, अकाउंटेंट, JSO",
+    qual: "Bachelor's Degree",
+    merit: "Tier-2 Paper I (390 Marks)",
+    neg: "Tier 1: -0.50 | Tier 2: -1.00",
+    phases: [
+      { title: "Phase 1: Tier-1 CBT", desc: "100 Qs • 200 Marks • 60 Mins • 15-Min Sectional Timer (Qualifying)" },
+      { title: "Phase 2: Tier-2 CBT + DEST", desc: "Paper-I: 390 Merit Marks + Computer & DEST (2000 key depressions). Paper-II (JSO) / Paper-III (AAO) for those posts" },
+      { title: "Phase 3: Document Verification", desc: "Conducted by User Department" }
+    ],
+    patterns: [
+      {
+        title: "Tier-1 Pattern (15-Min Sectional Timer per Subject)",
+        timer: "60 Mins (15 Mins per Section)",
+        headers: ["Subject", "Qs", "Marks", "Time"],
+        rows: [
+          ["General Intelligence & Reasoning", "25", "50", "15 Mins (sectional)"],
+          ["General Awareness", "25", "50", "15 Mins (sectional)"],
+          ["Quantitative Aptitude", "25", "50", "15 Mins (sectional)"],
+          ["English Comprehension", "25", "50", "15 Mins (sectional)"]
+        ],
+        total: ["Total (Qualifying)", "100", "200", "60 Mins"]
+      },
+      {
+        title: "Tier-2 Paper-I Pattern (Merit Deciding)",
+        timer: "2 Hrs 15 Mins + DEST (Sectional Timers)",
+        headers: ["Session / Module", "Qs", "Marks", "Time"],
+        rows: [
+          ["Sec-I: Mathematical Abilities", "30", "90", "30 Mins (Sec-I = 1 Hr)"],
+          ["Sec-I: Reasoning & Gen. Intelligence", "30", "90", "30 Mins"],
+          ["Sec-II: English Language & Comp.", "45", "135", "40 Mins (Sec-II = 1 Hr)"],
+          ["Sec-II: General Awareness", "25", "75", "20 Mins"],
+          ["Sec-III: Computer Knowledge (Qual.)", "20", "60", "15 Mins"],
+          ["Session-II: DEST (2000 key depressions)", "Skill", "Qual.", "15 Mins"]
+        ],
+        total: ["Merit Total (Sec I + Sec II)", "130", "390", "2 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Quantitative Aptitude / Mathematical Abilities",
+        badge: "Tier 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Whole Numbers, Decimals, Fractions & Relationships between Numbers", imp: true },
+          { name: "Percentage", imp: true },
+          { name: "Ratio & Proportion", imp: true },
+          { name: "Square Roots", imp: false },
+          { name: "Averages", imp: true },
+          { name: "Interest (Simple & Compound)", imp: true },
+          { name: "Profit & Loss, Discount", imp: true },
+          { name: "Partnership Business", imp: false },
+          { name: "Mixture & Alligation", imp: false },
+          { name: "Time & Distance", imp: true },
+          { name: "Time & Work", imp: true },
+          { name: "Basic Algebraic Identities & Elementary Surds", imp: true },
+          { name: "Graphs of Linear Equations", imp: false },
+          { name: "Triangle & its Centres, Congruence & Similarity", imp: true },
+          { name: "Circle: Chords, Tangents, Angles Subtended, Common Tangents", imp: true },
+          { name: "Mensuration: Triangle, Quadrilaterals, Regular Polygons, Circle", imp: true },
+          { name: "Mensuration: Right Prism, Right Circular Cone & Cylinder, Sphere, Hemisphere, Rectangular Parallelepiped, Regular Right Pyramid (triangular/square base)", imp: false },
+          { name: "Trigonometry: Ratios, Degree-Radian, Standard Identities, Complementary Angles", imp: true },
+          { name: "Heights & Distances", imp: true },
+          { name: "Histogram, Frequency Polygon, Bar Diagram & Pie Chart", imp: true },
+          { name: "Tier 2 only: Statistics \u2013 Mean, Median, Mode, Standard Deviation [Tier 2]", imp: false }
+        ]
+      },
+      {
+        subject: "General Intelligence & Reasoning",
+        badge: "Tier 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Semantic, Symbolic/Number & Figural Analogy", imp: true },
+          { name: "Semantic, Symbolic/Number & Figural Classification", imp: true },
+          { name: "Semantic, Number & Figural Series", imp: true },
+          { name: "Coding & Decoding", imp: true },
+          { name: "Numerical & Symbolic Operations", imp: true },
+          { name: "Venn Diagrams & Drawing Inferences", imp: true },
+          { name: "Problem Solving & Word Building", imp: false },
+          { name: "Trends & Space Orientation", imp: false },
+          { name: "Space Visualization", imp: false },
+          { name: "Punched Hole, Pattern Folding & Unfolding", imp: false },
+          { name: "Figural Pattern Folding & Completion", imp: false },
+          { name: "Embedded Figures", imp: false },
+          { name: "Indexing, Address Matching, Date & City Matching", imp: false },
+          { name: "Classification of Centre Codes / Roll Numbers", imp: false },
+          { name: "Small & Capital Letters / Numbers Coding-Decoding & Classification", imp: false },
+          { name: "Critical Thinking, Emotional & Social Intelligence", imp: false },
+          { name: "Also: arithmetical reasoning, statement-conclusion, syllogistic reasoning, analysis, judgment, decision making, visual memory, discrimination, observation, relationship concepts", imp: false }
+        ]
+      },
+      {
+        subject: "English Language & Comprehension",
+        badge: "Tier 1 & 2",
+        isMains: true,
+        topics: [
+          { name: "Spot the Error", imp: true },
+          { name: "Fill in the Blanks", imp: true },
+          { name: "Synonyms / Homonyms & Antonyms", imp: true },
+          { name: "Spellings / Detecting Misspelt Words", imp: false },
+          { name: "Idioms & Phrases", imp: true },
+          { name: "One-Word Substitution", imp: true },
+          { name: "Improvement of Sentences", imp: true },
+          { name: "Active / Passive Voice", imp: true },
+          { name: "Direct / Indirect Speech", imp: true },
+          { name: "Shuffling of Sentence Parts", imp: false },
+          { name: "Shuffling of Sentences in a Passage", imp: true },
+          { name: "Cloze Passage", imp: true },
+          { name: "Comprehension Passage", imp: true },
+          { name: "Tier 2: Reading Comprehension, Cloze Test & Para Jumbles carry heavy weight", imp: false }
+        ]
+      },
+      {
+        subject: "General Awareness",
+        badge: "Tier 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Awareness of the environment around you & its application to society", imp: false },
+          { name: "Current events (national & international)", imp: true },
+          { name: "Everyday observation & experience in their scientific aspect", imp: false },
+          { name: "India & neighbours: *History", imp: false },
+          { name: "India & neighbours: Culture", imp: false },
+          { name: "India & neighbours: *Geography", imp: false },
+          { name: "India & neighbours: *Economic Scene", imp: false },
+          { name: "India & neighbours: *General Polity & Indian Constitution", imp: false },
+          { name: "India & neighbours: Scientific Research", imp: false }
+        ]
+      },
+      {
+        subject: "Computer Knowledge & DEST",
+        badge: "Tier 2 \u00b7 Qualifying",
+        isMains: false,
+        topics: [
+          { name: "Computer Basics: Organization of a Computer, CPU, Input/Output Devices", imp: true },
+          { name: "Memory: Primary & Secondary, Memory Organization, Back-up Devices, Ports", imp: true },
+          { name: "Windows Operating System & Windows Explorer", imp: false },
+          { name: "Keyboard Shortcuts", imp: true },
+          { name: "MS Office: Word, Excel, PowerPoint", imp: true },
+          { name: "Networking & Internet, E-mail, WWW, Social Networking", imp: true },
+          { name: "Cyber Security: Threats, Hacking, Antivirus, Digital Payments", imp: true },
+          { name: "Data Entry Speed Test (DEST): 2000 key depressions in 15 min \u2013 post-wise qualifying", imp: false }
+        ]
+      },
+      {
+        subject: "Statistics (Paper-II: JSO & SI Gr. II)",
+        badge: "Tier 2 Paper-II",
+        isMains: true,
+        topics: [
+          { name: "Collection, Classification & Presentation of Statistical Data", imp: true },
+          { name: "Measures of Central Tendency", imp: true },
+          { name: "Measures of Dispersion", imp: true },
+          { name: "Moments, Skewness & Kurtosis", imp: false },
+          { name: "Correlation & Regression", imp: true },
+          { name: "Probability Theory", imp: true },
+          { name: "Random Variable & Probability Distributions", imp: false },
+          { name: "Sampling Theory", imp: false },
+          { name: "Statistical Inference", imp: false },
+          { name: "Analysis of Variance", imp: false },
+          { name: "Time Series Analysis", imp: false },
+          { name: "Index Numbers", imp: false }
+        ]
+      },
+      {
+        subject: "Paper-III Part A: Finance & Accounts (AAO)",
+        badge: "NEW 2026 \u00b7 80 marks",
+        isMains: true,
+        topics: [
+          { name: "Fundamental Principles & Basic Concepts of Accounting", imp: true },
+          { name: "Financial Accounting Concepts & Terminology", imp: true },
+          { name: "Final Accounts", imp: true },
+          { name: "Depreciation", imp: true },
+          { name: "Inventory Valuation", imp: false },
+          { name: "Self-Balancing Ledgers", imp: false },
+          { name: "Paper-III: 100 Qs \u00b7 200 marks \u00b7 2 hrs \u00b7 \u22120.50 per wrong answer", imp: false }
+        ]
+      },
+      {
+        subject: "Paper-III Part B: Economics & Governance (AAO)",
+        badge: "NEW 2026 \u00b7 120 marks",
+        isMains: true,
+        topics: [
+          { name: "Microeconomics: Demand & Supply, Market Structures", imp: true },
+          { name: "Indian Economy & National Income", imp: true },
+          { name: "Economic Reforms", imp: true },
+          { name: "Money & Banking, RBI", imp: true },
+          { name: "Fiscal Policy, Budget & FRBM Act", imp: true },
+          { name: "Finance Commission & CAG", imp: true },
+          { name: "Governance & IT", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "SSC CGL Last 5 Years Tier-1 Cutoff (Out of 200 — All Other Posts)",
+    cutoffHeaders: ["Year", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["2025", "136.40", "130.37", "127.42", "115.03", "106.39"],
+      ["2024", "153.19", "146.26", "142.02", "126.46", "111.89"],
+      ["2023", "150.05", "145.94", "143.44", "126.68", "118.17"],
+      ["2022", "114.28", "114.28", "102.35", "89.09", "77.58"],
+      ["2021", "130.18", "117.87", "109.65", "94.59", "81.53"]
+    ],
+    cutoffNote: "*Tier-2 Final Merit Cutoffs (out of 390) typically range from 309 to 362 for UR.",
+    more: [{"t": "Tier-1: Special Posts Cutoff (2025)", "g": "Out of 200", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["JSO", "153.46", "153.46", "151.59", "137.30", "136.40"], ["Statistical Investigator Gr. II", "152.47", "150.51", "152.15", "137.16", "130.17"]], "n": "Post-specific cutoffs are higher than the general-post cutoff."}, {"t": "Tier-2: Sectional Qualifying Marks (2025)", "g": "Qualifying", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Section-I", "54", "45", "45", "36", "36"], ["Section-II", "63", "52.5", "52.5", "42", "42"]], "n": "You must clear each section's minimum as well as the overall Tier-2 merit."}, {"t": "Final Merit Cutoff (Tier-2 Final, General Posts)", "g": "Merit", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["2023", "287", "271", "265", "252", "241"], ["2022", "270.36", "242.79", "228.63", "213.27", "192.23"]], "n": "Post-wise final cutoffs differ: AAO, JSO and Statistical Investigator posts run higher. Final 2024 and 2025 post-wise cutoffs are in the SSC final result PDF."}]
+  },
+  {
+    id: "ssc-chsl",
+    sector: "ssc",
+    icon: "icon-ssc",
+    tag: "12th Pass (10+2)",
+    titleEn: "SSC CHSL (Combined Higher Secondary Level)",
+    titleHi: "SSC CHSL (संयुक्त उच्चतर माध्यमिक स्तरीय परीक्षा)",
+    subEn: "Lower Division Clerk (LDC), Junior Secretariat Assistant (JSA), Data Entry Operator (DEO)",
+    subHi: "LDC, JSA और डेटा एंट्री ऑपरेटर (DEO)",
+    qual: "12th Pass (10+2)",
+    merit: "Tier-2 Paper I (360 Marks)",
+    neg: "Tier 1: -0.50 | Tier 2: -1.00",
+    phases: [
+      { title: "Phase 1: Tier-1 CBT", desc: "100 Qs • 200 Marks • 60 Mins • 15-Min Sectional Timer (Qualifying)" },
+      { title: "Phase 2: Tier-2 CBT + Typing", desc: "360 Merit Marks + Computer + 35/30 WPM Typing" },
+      { title: "Phase 3: Document Verification", desc: "Final Department Allocation" }
+    ],
+    patterns: [
+      {
+        title: "Tier-1 Pattern (15-Min Sectional Timer per Subject)",
+        timer: "60 Mins (15 Mins per Section)",
+        headers: ["Subject", "Qs", "Marks", "Time"],
+        rows: [
+          ["English Language", "25", "50", "15 Mins (sectional)"],
+          ["General Intelligence", "25", "50", "15 Mins (sectional)"],
+          ["Quantitative Aptitude", "25", "50", "15 Mins (sectional)"],
+          ["General Awareness", "25", "50", "15 Mins (sectional)"]
+        ],
+        total: ["Total", "100", "200", "60 Mins"]
+      },
+      {
+        title: "Tier-2 Pattern (Merit Deciding)",
+        timer: "2 Hrs 15 Mins + Skill",
+        headers: ["Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["Sec-I: Mathematical Abilities", "30", "90", "30 Mins (Sec-I = 1 Hr)"],
+          ["Sec-I: Reasoning & Gen. Intelligence", "30", "90", "30 Mins"],
+          ["Sec-II: English Language & Comp.", "40", "120", "40 Mins (Sec-II = 1 Hr)"],
+          ["Sec-II: General Awareness", "20", "60", "20 Mins"],
+          ["Sec-III: Computer Knowledge (Qual.)", "15", "45", "15 Mins"],
+          ["Session-II: Typing (LDC/JSA) / DEO Skill Test", "Skill", "Qual.", "10 / 15 Mins"]
+        ],
+        total: ["Merit Total (Sec I + Sec II)", "120", "360", "2 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "General Intelligence & Reasoning",
+        badge: "Tier 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Semantic, Symbolic/Number & Figural Analogy", imp: true },
+          { name: "Semantic, Symbolic/Number & Figural Classification", imp: true },
+          { name: "Semantic, Number & Figural Series", imp: true },
+          { name: "Coding & Decoding", imp: true },
+          { name: "Numerical & Symbolic Operations", imp: true },
+          { name: "Venn Diagrams & Drawing Inferences", imp: true },
+          { name: "Problem Solving & Word Building", imp: false },
+          { name: "Trends & Space Orientation", imp: false },
+          { name: "Space Visualization", imp: false },
+          { name: "Punched Hole, Pattern Folding & Unfolding", imp: false },
+          { name: "Figural Pattern Folding & Completion", imp: false },
+          { name: "Embedded Figures", imp: false },
+          { name: "Indexing, Address Matching, Date & City Matching", imp: false },
+          { name: "Classification of Centre Codes / Roll Numbers", imp: false },
+          { name: "Small & Capital Letters / Numbers Coding-Decoding & Classification", imp: false },
+          { name: "Critical Thinking, Emotional & Social Intelligence", imp: false },
+          { name: "Also: arithmetical reasoning, statement-conclusion, syllogistic reasoning, analysis, judgment, decision making, visual memory, discrimination, observation, relationship concepts", imp: false }
+        ]
+      },
+      {
+        subject: "Quantitative Aptitude / Mathematical Abilities",
+        badge: "Tier 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Whole Numbers, Decimals, Fractions & Relationships between Numbers", imp: true },
+          { name: "Percentage", imp: true },
+          { name: "Ratio & Proportion", imp: true },
+          { name: "Square Roots", imp: false },
+          { name: "Averages", imp: true },
+          { name: "Interest (Simple & Compound)", imp: true },
+          { name: "Profit & Loss, Discount", imp: true },
+          { name: "Partnership Business", imp: false },
+          { name: "Mixture & Alligation", imp: false },
+          { name: "Time & Distance", imp: true },
+          { name: "Time & Work", imp: true },
+          { name: "Basic Algebraic Identities & Elementary Surds", imp: true },
+          { name: "Graphs of Linear Equations", imp: false },
+          { name: "Triangle & its Centres, Congruence & Similarity", imp: true },
+          { name: "Circle: Chords, Tangents, Angles Subtended, Common Tangents", imp: true },
+          { name: "Mensuration: Triangle, Quadrilaterals, Regular Polygons, Circle", imp: true },
+          { name: "Mensuration: Right Prism, Right Circular Cone & Cylinder, Sphere, Hemisphere, Rectangular Parallelepiped, Regular Right Pyramid (triangular/square base)", imp: false },
+          { name: "Trigonometry: Ratios, Degree-Radian, Standard Identities, Complementary Angles", imp: true },
+          { name: "Heights & Distances", imp: true },
+          { name: "Histogram, Frequency Polygon, Bar Diagram & Pie Chart", imp: true }
+        ]
+      },
+      {
+        subject: "English Language",
+        badge: "Tier 1 & 2",
+        isMains: true,
+        topics: [
+          { name: "Spot the Error", imp: true },
+          { name: "Fill in the Blanks", imp: true },
+          { name: "Synonyms / Homonyms & Antonyms", imp: true },
+          { name: "Spellings / Detecting Misspelt Words", imp: false },
+          { name: "Idioms & Phrases", imp: true },
+          { name: "One-Word Substitution", imp: true },
+          { name: "Improvement of Sentences", imp: true },
+          { name: "Active / Passive Voice", imp: true },
+          { name: "Direct / Indirect Speech", imp: true },
+          { name: "Shuffling of Sentence Parts", imp: false },
+          { name: "Shuffling of Sentences in a Passage", imp: true },
+          { name: "Cloze Passage", imp: true },
+          { name: "Comprehension Passage", imp: true }
+        ]
+      },
+      {
+        subject: "General Awareness",
+        badge: "Tier 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Awareness of the environment around you & its application to society", imp: false },
+          { name: "Current events (national & international)", imp: true },
+          { name: "Everyday observation & experience in their scientific aspect", imp: false },
+          { name: "India & neighbours: *History", imp: false },
+          { name: "India & neighbours: Culture", imp: false },
+          { name: "India & neighbours: *Geography", imp: false },
+          { name: "India & neighbours: *Economic Scene", imp: false },
+          { name: "India & neighbours: *General Polity & Indian Constitution", imp: false },
+          { name: "India & neighbours: Scientific Research", imp: false }
+        ]
+      },
+      {
+        subject: "Computer Knowledge",
+        badge: "Tier 2 \u00b7 Qualifying",
+        isMains: false,
+        topics: [
+          { name: "Computer Basics: Organization of a Computer, CPU, Input/Output Devices", imp: true },
+          { name: "Memory: Primary & Secondary, Memory Organization, Back-up Devices, Ports", imp: true },
+          { name: "Windows Operating System & Windows Explorer", imp: false },
+          { name: "Keyboard Shortcuts", imp: true },
+          { name: "MS Office: Word, Excel, PowerPoint", imp: true },
+          { name: "Networking & Internet, E-mail, WWW, Social Networking", imp: true },
+          { name: "Cyber Security: Threats, Hacking, Antivirus, Digital Payments", imp: true }
+        ]
+      },
+      {
+        subject: "Skill / Typing Test",
+        badge: "Tier 2 \u00b7 Qualifying",
+        isMains: false,
+        topics: [
+          { name: "LDC / JSA: Typing \u2013 35 wpm English or 30 wpm Hindi", imp: true },
+          { name: "DEO / DEO Grade 'A': Data Entry Speed Test (post-wise standard)", imp: false },
+          { name: "Skill test is qualifying only; no marks added to merit", imp: false }
+        ]
+      }
+    ],
+    cutoffTitle: "SSC CHSL Last 5 Years Tier-1 Cutoff (LDC/JSA — Out of 200)",
+    cutoffHeaders: ["Year", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["2025", "144.25", "143.83", "141.42", "125.40", "115.25"],
+      ["2024", "157.36", "156.62", "150.52", "139.68", "129.45"],
+      ["2023", "153.91", "152.27", "151.10", "136.41", "124.53"],
+      ["2022", "157.73", "153.25", "151.03", "135.47", "125.80"],
+      ["2021", "140.18", "140.12", "131.41", "112.86", "104.78"]
+    ],
+    cutoffNote: "*Tier-2 Final Merit Cutoffs (out of 360) generally range between 285 and 315 for UR.",
+    more: [{"t": "Tier-2: Computer Knowledge Test Qualifying (Out of 45)", "g": "Qualifying", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["CKT minimum", "13.5", "11.25", "11.25", "9", "9"]], "n": ""}, {"t": "Final Merit: Lowest Total Marks of Selected Candidates (CHSL 2025)", "g": "Final Merit", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Lowest across departments", "294", "294", "294", "284", "270"], ["Highest across departments", "322", "317", "318", "304", "303"]], "n": "Department-wise (codes L01 - L53) lowest total marks among allocated candidates. Your cutoff depends on the department you are allotted."}]
+  },
+  {
+    id: "ssc-selpost",
+    sector: "ssc",
+    icon: "icon-ssc",
+    tag: "10th / 12th / Grad",
+    titleEn: "SSC Selection Post (Phase XIV / 2026)",
+    titleHi: "SSC सिलेक्शन पोस्ट (Phase XIV / 2026)",
+    subEn: "Technical & Non-Technical Posts across Ministries (Matric, Higher Secondary & Graduation Levels)",
+    subHi: "विभिन्न मंत्रालयों में 10वीं, 12वीं और स्नातक स्तर के पद",
+    qual: "10th / 12th / Graduation (Post-wise)",
+    merit: "Single CBT (200 Marks)",
+    neg: "-0.50 Marks per wrong answer",
+    phases: [
+      { title: "Phase 1: Single-Stage CBT", desc: "100 Qs • 200 Marks • 60 Mins • 15-Min Sectional Timer (3 Separate Papers for 10th, 12th, Grad)" },
+      { title: "Phase 2: Skill Test (If Applicable)", desc: "Typing / Steno / Trade Test only for specific post codes" },
+      { title: "Phase 3: Scrutiny & DV", desc: "Online Document Scrutiny followed by Final DV" }
+    ],
+    patterns: [
+      {
+        title: "Single-Stage CBT Pattern (All 3 Levels) — 15 Mins per Section",
+        timer: "60 Mins (15 Mins per Section)",
+        headers: ["Subject", "Qs", "Marks", "Negative"],
+        rows: [
+          ["General Intelligence", "25", "50", "-0.50"],
+          ["General Awareness", "25", "50", "-0.50"],
+          ["Quantitative Aptitude (Basic Arithmetic)", "25", "50", "-0.50"],
+          ["English Language (Basic Knowledge)", "25", "50", "-0.50"]
+        ],
+        total: ["Total (Merit Deciding)", "100", "200", "60 Mins"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Quantitative Aptitude (Level-Wise)",
+        badge: "25 Qs / 50 Marks",
+        isMains: false,
+        topics: [
+          { name: "Number System, Decimals & Fractions", imp: true },
+          { name: "Percentage, Ratio & Proportion", imp: true },
+          { name: "Profit & Loss, Discount", imp: true },
+          { name: "Simple & Compound Interest", imp: false },
+          { name: "Average, Time & Work, Time & Distance", imp: true },
+          { name: "Mensuration (2D & 3D)", imp: true },
+          { name: "Algebra, Geometry & Trigonometry (12th & Grad Level)", imp: true },
+          { name: "Data Interpretation (Tables & Graphs)", imp: false }
+        ]
+      },
+      {
+        subject: "General Intelligence & Reasoning",
+        badge: "25 Qs / 50 Marks",
+        isMains: false,
+        topics: [
+          { name: "Semantic & Figural Analogy", imp: true },
+          { name: "Number & Alphabet Series", imp: true },
+          { name: "Coding-Decoding & Symbolic Operations", imp: true },
+          { name: "Syllogism & Venn Diagrams", imp: false },
+          { name: "Space Orientation, Punched Hole & Paper Folding", imp: false },
+          { name: "Blood Relations, Direction & Critical Thinking", imp: false }
+        ]
+      },
+      {
+        subject: "English Language & General Awareness",
+        badge: "50 Qs / 100 Marks",
+        isMains: true,
+        topics: [
+          { name: "Vocabulary (Synonyms, Antonyms, Idioms, One-Word)", imp: true },
+          { name: "Grammar, Error Detection & Sentence Structure", imp: true },
+          { name: "Reading Comprehension & Cloze Passage", imp: true },
+          { name: "Static GK (Culture, Dance, Awards, Books)", imp: true },
+          { name: "Indian History, Polity, Geography & Economy", imp: true },
+          { name: "General Science & Current Affairs", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "SSC Selection Post Cutoff Range (Out of 200 — Varies by Post Code)",
+    cutoffHeaders: ["Education Level", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["Graduation Level Posts", "130 - 158", "125 - 152", "122 - 148", "110 - 135", "100 - 125"],
+      ["10+2 (Higher Secondary)", "135 - 162", "130 - 156", "126 - 152", "115 - 140", "105 - 130"],
+      ["Matriculation (10th Level)", "138 - 165", "134 - 160", "130 - 155", "120 - 145", "110 - 135"]
+    ],
+    cutoffNote: "*Because vacancies are post-code specific (sometimes 1 to 20 seats per post), cutoffs vary sharply per post.",
+    more: [{"t": "Final Merit Cutoff", "g": "Post-wise", "h": ["Item", "Detail"], "r": [["Merit basis", "Single CBT, so the CBT cutoff is the final merit cutoff"], ["Published as", "Post-code-wise and category-wise in the SSC result PDF; no single all-India figure"], ["Skill test", "Qualifying only, adds no marks"]], "n": "Because each post code has few seats, check the final result PDF for your post code."}]
+  },
+  {
+    id: "ssc-mts",
+    sector: "ssc",
+    icon: "icon-ssc",
+    tag: "10th Pass",
+    titleEn: "SSC MTS & Havaldar (CBIC / CBN)",
+    titleHi: "SSC MTS और हवलदार (CBIC / CBN)",
+    subEn: "Multi-Tasking (Non-Technical) Staff & Havaldar in Central Board of Indirect Taxes & Narcotics",
+    subHi: "मल्टी-टास्किंग स्टाफ (MTS) और हवलदार",
+    qual: "10th Pass (Matric)",
+    merit: "Session-2 Only (150 Marks)",
+    neg: "Session 1: Zero | Session 2: -1.00",
+    phases: [
+      { title: "Session 1 (45 Mins)", desc: "Maths (20) + Reasoning (20) — Qualifying Only, No Negative Marking" },
+      { title: "Session 2 (45 Mins)", desc: "GA (25) + English (25) — 150 Marks Merit Deciding (-1 Negative)" },
+      { title: "PET / PST (Havaldar Only)", desc: "1600m Walking in 15 Mins (Male) / 1km in 20 Mins (Female)" }
+    ],
+    patterns: [
+      {
+        title: "Single-Day CBT Pattern (90 Mins Total)",
+        timer: "45m + 45m",
+        headers: ["Session & Subject", "Qs", "Marks", "Negative"],
+        rows: [
+          ["Session 1: Numerical & Math Ability", "20", "60", "No Negative"],
+          ["Session 1: Reasoning Ability", "20", "60", "No Negative"],
+          ["Session 2: General Awareness", "25", "75", "-1 Mark"],
+          ["Session 2: English Language", "25", "75", "-1 Mark"]
+        ],
+        total: ["Merit Total (Session 2)", "50", "150", "45 Mins"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "General Awareness (Session 2 — Merit)",
+        badge: "25 Qs / 75 Marks",
+        isMains: true,
+        topics: [
+          { name: "Static GK (Classical/Folk Dance, Festivals, Instruments)", imp: true },
+          { name: "Census 2011, Books & Authors, Sports", imp: true },
+          { name: "Indian History & National Movement", imp: true },
+          { name: "Indian Constitution & Polity", imp: true },
+          { name: "Geography & General Science (10th Level)", imp: false },
+          { name: "Current Affairs & Govt Schemes", imp: true }
+        ]
+      },
+      {
+        subject: "English Language (Session 2 — Merit)",
+        badge: "25 Qs / 75 Marks",
+        isMains: true,
+        topics: [
+          { name: "Vocabulary (Synonyms, Antonyms, One-Word, Idioms)", imp: true },
+          { name: "Cloze Test & Short Comprehension", imp: true },
+          { name: "Error Spotting & Sentence Improvement", imp: true },
+          { name: "Fill in the Blanks & Spelling Check", imp: false }
+        ]
+      },
+      {
+        subject: "Maths & Reasoning (Session 1 — Qualifying)",
+        badge: "Qualifying Only",
+        isMains: false,
+        topics: [
+          { name: "LCM/HCF, Percentage, Ratio, Average", imp: true },
+          { name: "Profit & Loss, Discount, SI & CI", imp: true },
+          { name: "Time & Work, Time & Distance, Basic Mensuration", imp: false },
+          { name: "Alpha-Numeric Series, Coding-Decoding, Analogy", imp: true },
+          { name: "Syllogism, Direction, Non-Verbal Reasoning", imp: false }
+        ]
+      }
+    ],
+    cutoffTitle: "SSC MTS State-Wise Cutoff Range (Out of 150 — Session 2)",
+    cutoffHeaders: ["State Group", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["High-Cutoff States (Bihar, UP, Raj, Haryana)", "132 - 141", "130 - 139", "128 - 137", "124 - 134", "115 - 125"],
+      ["Moderate States (MP, Mah, Guj, WB, Odisha)", "122 - 131", "120 - 129", "118 - 127", "114 - 123", "105 - 115"]
+    ],
+    cutoffNote: "*Candidates can give All-India preference so a lower-cutoff state selection secures a job even at ~124 marks.",
+    more: [{"t": "Minimum Qualifying Marks", "g": "Qualifying", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Minimum %", "30%", "25%", "25%", "20%", "20%"]], "n": ""}, {"t": "Havaldar 2025: Region-wise UR Cutoff Range", "g": "Indicative", "h": ["Session", "UR range (18 regions)"], "r": [["Session I", "95.74 (Mumbai) - 141.04 (Lucknow)"], ["Session II", "105.48 (Ranchi) - 142.36 (Delhi)"]], "n": "Only UR figures were available. OBC, EWS, SC and ST cutoffs are in the SSC region-wise result PDF."}]
+  },
+  {
+    id: "ssc-cpo",
+    sector: "ssc",
+    icon: "icon-ssc",
+    tag: "Sub-Inspector",
+    titleEn: "SSC CPO (SI in Delhi Police & CAPFs)",
+    titleHi: "SSC CPO (दिल्ली पुलिस और CAPFs में सब-इंस्पेक्टर)",
+    subEn: "Sub-Inspector (Executive) in Delhi Police, BSF, CISF, CRPF, ITBP, SSB",
+    subHi: "दिल्ली पुलिस, BSF, CISF, CRPF, ITBP और SSB में सब-इंस्पेक्टर",
+    qual: "Bachelor's Degree",
+    merit: "Paper 1 (100, screening) + Paper 2 (320, merit)",
+    neg: "Paper 1: -0.25 | Paper 2: -0.50",
+    phases: [
+      { title: "Phase 1: Paper-1 CBT", desc: "100 Qs • 100 Marks • 1 Hour • 15-Min Sectional Timer" },
+      { title: "Phase 2: PET / PST Physical", desc: "100m Sprint (16s), 1.6km Run (6.5m), Long & High Jump" },
+      { title: "Phase 3: Paper-2 CBT", desc: "160 Qs • 320 Marks • Sectional Timers (20 Mins each for Reasoning/GK/Quant + 60 Mins English)" },
+      { title: "Phase 4: Medical & DV", desc: "Final merit based on Paper-2 (see Selection Process)" }
+    ],
+    patterns: [
+      {
+        title: "Paper-1 (-0.25) & Paper-2 (-0.50) Pattern — Sectional Timers",
+        timer: "1 Hr (Paper-1) + 2 Hrs (Paper-2)",
+        headers: ["Paper & Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["Paper-1: General Intelligence & Reasoning", "25", "25", "15 Mins"],
+          ["Paper-1: General Knowledge & Awareness", "25", "25", "15 Mins"],
+          ["Paper-1: Quantitative Aptitude", "25", "25", "15 Mins"],
+          ["Paper-1: English Comprehension", "25", "25", "15 Mins"],
+          ["Paper-2: Reasoning", "20", "40", "20 Mins"],
+          ["Paper-2: General Knowledge & Awareness", "20", "40", "20 Mins"],
+          ["Paper-2: Quantitative Aptitude", "20", "40", "20 Mins"],
+          ["Paper-2: English Comprehension", "100", "200", "60 Mins"]
+        ],
+        total: ["Paper-1 + Paper-2", "260", "420", "3 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "General Intelligence & Reasoning",
+        badge: "Paper 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Semantic, Symbolic/Number & Figural Analogy", imp: true },
+          { name: "Semantic, Symbolic/Number & Figural Classification", imp: true },
+          { name: "Semantic, Number & Figural Series", imp: true },
+          { name: "Coding & Decoding", imp: true },
+          { name: "Numerical & Symbolic Operations", imp: true },
+          { name: "Venn Diagrams & Drawing Inferences", imp: true },
+          { name: "Problem Solving & Word Building", imp: false },
+          { name: "Trends & Space Orientation", imp: false },
+          { name: "Space Visualization", imp: false },
+          { name: "Punched Hole, Pattern Folding & Unfolding", imp: false },
+          { name: "Figural Pattern Folding & Completion", imp: false },
+          { name: "Embedded Figures", imp: false },
+          { name: "Indexing, Address Matching, Date & City Matching", imp: false },
+          { name: "Classification of Centre Codes / Roll Numbers", imp: false },
+          { name: "Small & Capital Letters / Numbers Coding-Decoding & Classification", imp: false },
+          { name: "Critical Thinking, Emotional & Social Intelligence", imp: false },
+          { name: "Also: arithmetical reasoning, statement-conclusion, syllogistic reasoning, analysis, judgment, decision making, visual memory, discrimination, observation, relationship concepts", imp: false }
+        ]
+      },
+      {
+        subject: "General Knowledge & General Awareness",
+        badge: "Paper 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Awareness of the environment around you & its application to society", imp: false },
+          { name: "Current events (national & international)", imp: true },
+          { name: "Everyday observation & experience in their scientific aspect", imp: false },
+          { name: "India & neighbours: *History", imp: false },
+          { name: "India & neighbours: Culture", imp: false },
+          { name: "India & neighbours: *Geography", imp: false },
+          { name: "India & neighbours: *Economic Scene", imp: false },
+          { name: "India & neighbours: *General Polity & Indian Constitution", imp: false },
+          { name: "India & neighbours: Scientific Research", imp: false }
+        ]
+      },
+      {
+        subject: "Quantitative Aptitude",
+        badge: "Paper 1 & 2",
+        isMains: false,
+        topics: [
+          { name: "Whole Numbers, Decimals, Fractions & Relationships between Numbers", imp: true },
+          { name: "Percentage", imp: true },
+          { name: "Ratio & Proportion", imp: true },
+          { name: "Square Roots", imp: false },
+          { name: "Averages", imp: true },
+          { name: "Interest (Simple & Compound)", imp: true },
+          { name: "Profit & Loss, Discount", imp: true },
+          { name: "Partnership Business", imp: false },
+          { name: "Mixture & Alligation", imp: false },
+          { name: "Time & Distance", imp: true },
+          { name: "Time & Work", imp: true },
+          { name: "Basic Algebraic Identities & Elementary Surds", imp: true },
+          { name: "Graphs of Linear Equations", imp: false },
+          { name: "Triangle & its Centres, Congruence & Similarity", imp: true },
+          { name: "Circle: Chords, Tangents, Angles Subtended, Common Tangents", imp: true },
+          { name: "Mensuration: Triangle, Quadrilaterals, Regular Polygons, Circle", imp: true },
+          { name: "Mensuration: Right Prism, Right Circular Cone & Cylinder, Sphere, Hemisphere, Rectangular Parallelepiped, Regular Right Pyramid (triangular/square base)", imp: false },
+          { name: "Trigonometry: Ratios, Degree-Radian, Standard Identities, Complementary Angles", imp: true },
+          { name: "Heights & Distances", imp: true },
+          { name: "Histogram, Frequency Polygon, Bar Diagram & Pie Chart", imp: true }
+        ]
+      },
+      {
+        subject: "English Comprehension",
+        badge: "Paper 1 & 2",
+        isMains: true,
+        topics: [
+          { name: "Error Recognition", imp: true },
+          { name: "Filling in the Blanks (verbs, prepositions, articles etc.)", imp: true },
+          { name: "Vocabulary", imp: true },
+          { name: "Spellings", imp: false },
+          { name: "Grammar", imp: true },
+          { name: "Sentence Structure", imp: true },
+          { name: "Synonyms & Antonyms", imp: true },
+          { name: "Sentence Completion", imp: true },
+          { name: "Phrases & Idiomatic Use of Words", imp: true },
+          { name: "Comprehension", imp: true },
+          { name: "Same syllabus in both papers; Paper-2 is set at a higher difficulty level", imp: false }
+        ]
+      }
+    ],
+    cutoffTitle: "SSC CPO Paper-1 Cutoff Trend (Male — Old Pattern, Out of 200)",
+    cutoffHeaders: ["Cycle", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["2024-25", "119.80", "113.51", "111.44", "89.86", "82.66"],
+      ["2023", "138.99", "131.91", "133.92", "110.86", "109.53"],
+      ["2022", "115.04", "102.96", "103.97", "79.31", "78.13"]
+    ],
+    cutoffNote: "*Female Paper-1 cutoffs are typically 6–12 marks higher than Male cutoffs due to fewer vacancies.",
+    more: [{"t": "Paper-1 Official Cutoff (2025, Out of 200)", "g": "Screening", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Male", "119.48", "115.03", "114.60", "88.95", "89.06"], ["Female", "128.02", "124.22", "126.56", "100.92", "95.20"]], "n": ""}, {"t": "Paper-2 & Final Merit Cutoff (2023, SI Delhi Police, Male)", "g": "Final Merit", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Paper-2 cutoff", "186.25", "183.75", "Not stated", "160.00", "158.00"], ["Final (Paper-1 + Paper-2)", "341.25", "334.29", "Not stated", "310.09", "292.45"]], "n": "CAPF final cutoffs (UR): BSF 327.17, CISF 329.78, CRPF 323.37, ITBP 326.29. Values differ by force, gender and year."}]
+  },
+  {
+    id: "ssc-steno",
+    sector: "ssc",
+    icon: "icon-ssc",
+    tag: "No Maths Exam",
+    titleEn: "SSC Stenographer (Grade 'C' & Grade 'D')",
+    titleHi: "SSC स्टेनोग्राफर (ग्रेड 'C' और ग्रेड 'D')",
+    subEn: "Central Ministries & Subordinate Offices — High-Speed Shorthand Cadre",
+    subHi: "केंद्रीय मंत्रालयों और कार्यालयों में स्टेनोग्राफर पद",
+    qual: "12th Pass + Shorthand",
+    merit: "CBT (200 Marks) + Qualifying Steno Test",
+    neg: "-0.25 Marks",
+    phases: [
+      { title: "Phase 1: Single CBT", desc: "200 Qs • 200 Marks • 2 Hours • Sectional Timers 30/30/60 Mins • -0.25 (NO Maths)" },
+      { title: "Phase 2: Shorthand Skill Test", desc: "100 WPM (Grade C) / 80 WPM (Grade D) Dictation + Transcription" },
+      { title: "Phase 3: Document Verification", desc: "Final Merit based on CBT Marks" }
+    ],
+    patterns: [
+      {
+        title: "CBT Pattern (No Quantitative Aptitude) — Sectional Timers",
+        timer: "2 Hours (30 + 30 + 60 Mins)",
+        headers: ["Subject", "Qs", "Marks", "Time"],
+        rows: [
+          ["General Intelligence & Reasoning", "50", "50", "30 Mins"],
+          ["General Awareness", "50", "50", "30 Mins"],
+          ["English Language & Comprehension", "100", "100", "60 Mins"]
+        ],
+        total: ["Total CBT", "200", "200", "2 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "English Language & Comprehension (100 Marks)",
+        badge: "50% Weightage",
+        isMains: true,
+        topics: [
+          { name: "Active & Passive Voice (10 Qs)", imp: true },
+          { name: "Direct & Indirect Speech / Narration (10 Qs)", imp: true },
+          { name: "Cloze Test (20 Qs) & Reading Comprehension (15 Qs)", imp: true },
+          { name: "Error Spotting & Sentence Improvement (20 Qs)", imp: true },
+          { name: "Synonyms, Antonyms, Idioms & Para Jumbles", imp: true }
+        ]
+      },
+      {
+        subject: "Reasoning (50 Marks) & General Awareness (50 Marks)",
+        badge: "100 Marks",
+        isMains: false,
+        topics: [
+          { name: "Series, Coding-Decoding, Analogy & Classification", imp: true },
+          { name: "Syllogism, Blood Relation, Direction, Non-Verbal", imp: false },
+          { name: "Static GK (Dance, Festivals, Awards, Books)", imp: true },
+          { name: "Polity, History, Geography, Science & Current Affairs", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "SSC Stenographer CBT Cutoff Trend (Out of 200)",
+    cutoffHeaders: ["Grade", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["Grade C (100 WPM)", "142 - 149", "138 - 145", "137 - 144", "128 - 135", "115 - 125"],
+      ["Grade D (80 WPM)", "130 - 138", "126 - 134", "124 - 132", "112 - 122", "98 - 110"]
+    ],
+    cutoffNote: "*Shorthand skill test is qualifying; error limit is 5% for UR in Grade C and 7% in Grade D.",
+    more: [{"t": "CBT Cutoff (2025, as published)", "g": "Merit", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Grade C (100 WPM)", "142.43", "141.77", "137.83", "135.44", "120.38"], ["Grade D (80 WPM)", "132.31", "129.22", "125.13", "117.78", "105.76"]], "n": "Final merit is CBT marks; the shorthand skill test is qualifying only."}]
+  },
+  {
+    id: "ssc-gd",
+    sector: "ssc",
+    icon: "icon-ssc",
+    tag: "10th Pass Force",
+    titleEn: "SSC GD Constable (CAPFs, NIA, SSF, Assam Rifles)",
+    titleHi: "SSC GD कांस्टेबल (BSF, CISF, CRPF, SSB, ITBP, AR)",
+    subEn: "Constable (General Duty) in Paramilitary Forces",
+    subHi: "अर्धसैनिक बलों में कांस्टेबल (जनरल ड्यूटी)",
+    qual: "10th Pass",
+    merit: "CBT (160 Marks) + PET/PST + Medical",
+    neg: "-0.25 Marks per wrong answer",
+    phases: [
+      { title: "Phase 1: CBT Exam", desc: "80 Qs • 160 Marks • 60 Mins" },
+      { title: "Phase 2: PET / PST Physical", desc: "5 km Run in 24 Mins (Male) / 1.6 km in 8.5 Mins (Female)" },
+      { title: "Phase 3: Medical & DV", desc: "Detailed Medical Examination" }
+    ],
+    patterns: [
+      {
+        title: "CBT Pattern (+2 / -0.25 Marking)",
+        timer: "60 Mins",
+        headers: ["Subject", "Qs", "Marks", "Negative"],
+        rows: [
+          ["General Intelligence & Reasoning", "20", "40", "-0.25"],
+          ["General Knowledge & General Awareness", "20", "40", "-0.25"],
+          ["Elementary Mathematics", "20", "40", "-0.25"],
+          ["English OR Hindi (Candidate Choice)", "20", "40", "-0.25"]
+        ],
+        total: ["Total", "80", "160", "60 Mins"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Elementary Maths & Reasoning",
+        badge: "80 Marks",
+        isMains: false,
+        topics: [
+          { name: "Percentage, Ratio, Profit & Loss, Discount", imp: true },
+          { name: "Average, SI & CI, Time & Work, Time & Distance", imp: true },
+          { name: "Number System, LCM/HCF & Basic Mensuration", imp: false },
+          { name: "Series, Coding, Analogy, Blood Relation, Non-Verbal", imp: true }
+        ]
+      },
+      {
+        subject: "Hindi / English & General Knowledge",
+        badge: "80 Marks",
+        isMains: true,
+        topics: [
+          { name: "Hindi: पर्यायवाची, विलोम, मुहावरे, वाक्य शुद्धि, गद्यांश", imp: true },
+          { name: "GK: Static GK, Sports, Culture, Polity, History, Science", imp: true },
+          { name: "Current Affairs (National, Defence & Awards)", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "SSC GD Hindi-Belt State Cutoff Range (Out of 160)",
+    cutoffHeaders: ["Category", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["Male (General Area)", "132 - 145", "130 - 142", "128 - 140", "118 - 130", "110 - 122"],
+      ["Female (General Area)", "126 - 138", "124 - 135", "122 - 133", "110 - 122", "102 - 115"]
+    ],
+    cutoffNote: "*Border and Naxal-affected districts have significantly lower state-wise cutoffs.",
+    more: [{"t": "Final Cutoff (Out of 160, as published)", "g": "Final Merit", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["2024 Final: Male", "153.56", "152.28", "~148 - 150", "~140 - 143", "~135 - 140"], ["2024 Final: Female", "146.53", "144.43", "Not stated", "138.20", "Not stated"], ["2025 Final: Male (NCB)", "152.04", "151.68", "—", "—", "144.23"], ["2025 Final: Male (SSF)", "—", "149.79", "148.27", "142.61", "—"]], "n": "Final cutoffs are force-wise, state-wise and gender-wise. Values above are samples; check the SSC final result PDF for your state and force."}]
+  },
+
+  /* ==================== RAILWAY EXAMS (5) ==================== */
+  {
+    id: "rrb-station-master",
+    sector: "railway",
+    icon: "icon-railway",
+    tag: "Separate Exam • CEN 08/2026",
+    titleEn: "RRB Station Master (CEN 08/2026)",
+    titleHi: "RRB स्टेशन मास्टर (CEN 08/2026)",
+    subEn: "Station Master (Pay Level 6) — now recruited separately from RRB NTPC, 1,265 vacancies",
+    subHi: "स्टेशन मास्टर (पे लेवल 6) — अब NTPC से अलग भर्ती, 1,265 पद",
+    qual: "Bachelor's Degree",
+    merit: "70% CBT (100) + 30% CBAT",
+    neg: "-1/3 Negative Marking (CBT) | CBAT: None",
+    overview: [
+      ["Notification", "CEN 08/2026 (separate from NTPC)"],
+      ["Vacancies", "1,265 Station Master posts"],
+      ["Pay", "Level 6 • ₹35,400 basic (7th CPC)"],
+      ["Age", "20 - 33 years (General), relaxation for reserved categories"],
+      ["Applications", "27 Oct - 25 Nov 2026 (closed) • Modification window 28 Nov - 7 Dec 2026"],
+      ["CBT Date", "To be announced"],
+      ["Apply Site", "rrbapply.gov.in"],
+      ["Medical", "A-2 standard"]
+    ],
+    phases: [
+      { title: "Stage 1: Single CBT", desc: "100 Qs • 100 Marks • 120 Mins • -1/3 negative • No General Awareness • Languages: English, Hindi + 13 regional (English RC always in English)" },
+      { title: "Stage 2: CBAT (Aptitude Test)", desc: "8x vacancies shortlisted RRB-wise & community-wise • Min T-score 42 in EACH battery (no relaxation) • No negative marking" },
+      { title: "Stage 3: Document Verification", desc: "By combined merit (70% CBT + 30% CBAT) against vacancies" },
+      { title: "Stage 4: Medical Examination", desc: "A-2 standard • Original vision certificate in prescribed format (Annexure VI / VI-A)" }
+    ],
+    patterns: [
+      {
+        title: "CBT Pattern (Single Stage — Merit Deciding)",
+        timer: "120 Mins",
+        headers: ["Section", "Qs", "Marks", "Negative"],
+        rows: [
+          ["Basic Science & Mathematics (indicative split)", "30", "30", "-1/3"],
+          ["Data Analysis & Interpretation (indicative split)", "30", "30", "-1/3"],
+          ["Logical Capability (incl. English RC)", "20", "20", "-1/3"],
+          ["Mental Reasoning", "20", "20", "-1/3"]
+        ],
+        total: ["Total CBT", "100", "100", "120 Mins"]
+      },
+      {
+        title: "CBAT (Computer Based Aptitude Test)",
+        timer: "Qualifying + 30% Weightage",
+        headers: ["Parameter", "Detail"],
+        rows: [
+          ["Shortlisting", "8 x vacancies (RRB-wise, community-wise) by CBT merit"],
+          ["Qualifying standard", "Min T-score 42 in every test battery, no relaxation"],
+          ["Negative marking", "None"],
+          ["Language", "English & Hindi"],
+          ["Documents", "Original vision certificate required"]
+        ],
+        total: ["Final Merit", "70% CBT + 30% CBAT"]
+      },
+      {
+        title: "What Changed: Old NTPC vs New Station Master",
+        timer: "From 2026",
+        headers: ["Particulars", "Old (NTPC Graduate)", "New (CEN 08/2026)"],
+        rows: [
+          ["Notification", "Part of NTPC CEN", "Separate CEN 08/2026"],
+          ["CBT stages", "CBT-1 + CBT-2", "Single CBT"],
+          ["Duration", "90 + 90 Mins", "120 Mins"],
+          ["General Awareness", "Included", "Not included"],
+          ["RRBs with posts", "14 RRBs (2025)", "All 21 RRBs"]
+        ],
+        total: ["Final Merit", "70% CBT-2 + 30% CBAT", "70% CBT + 30% CBAT"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Basic Science & Mathematics",
+        badge: "~30 Qs (indicative)",
+        isMains: true,
+        topics: [
+          { name: "Number System", imp: true },
+          { name: "LCM & HCF", imp: true },
+          { name: "Ratio & Proportion", imp: true },
+          { name: "Averages", imp: true },
+          { name: "Percentages", imp: true },
+          { name: "Profit, Loss & Discount", imp: true },
+          { name: "Time, Speed & Distance", imp: true },
+          { name: "Power & Work (Time & Work)", imp: false },
+          { name: "Algebra", imp: false },
+          { name: "Linear Equations", imp: false },
+          { name: "Arithmetic Progression", imp: false },
+          { name: "Geometry", imp: false },
+          { name: "Trigonometry", imp: false },
+          { name: "Area & Volume (Mensuration)", imp: true },
+          { name: "Basic Probability", imp: false },
+          { name: "Basic Statistics", imp: false },
+          { name: "Science \u2013 Units & Measurements", imp: false },
+          { name: "Science \u2013 Mass, Weight & Density", imp: false },
+          { name: "Science \u2013 Work, Power & Energy (incl. Kinetic Energy)", imp: true },
+          { name: "Science \u2013 Friction", imp: true },
+          { name: "Science \u2013 Speed, Velocity & Relative Velocity", imp: true },
+          { name: "Science \u2013 Heat & Temperature", imp: true },
+          { name: "Science \u2013 Basic Electricity", imp: true },
+          { name: "Science \u2013 Levers & Simple Machines", imp: true }
+        ]
+      },
+      {
+        subject: "Data Analysis & Interpretation",
+        badge: "~30 Qs (indicative)",
+        isMains: true,
+        topics: [
+          { name: "Inferences from Text-based Data", imp: true },
+          { name: "Tables", imp: true },
+          { name: "Charts & Graphs (Bar, Line)", imp: true },
+          { name: "Pie Charts", imp: true },
+          { name: "Scatter Plots", imp: false },
+          { name: "Statistical Distributions", imp: false },
+          { name: "Venn Diagrams", imp: false },
+          { name: "Data Sufficiency", imp: true }
+        ]
+      },
+      {
+        subject: "Logical Capability",
+        badge: "20 Qs / 20 Marks",
+        isMains: false,
+        topics: [
+          { name: "Binary Logic", imp: true },
+          { name: "Syllogism", imp: true },
+          { name: "Clocks & Calendars", imp: false },
+          { name: "Assumptions", imp: true },
+          { name: "Blood Relations", imp: false },
+          { name: "Family Tree", imp: false },
+          { name: "Logic-based Puzzles", imp: true },
+          { name: "English Reading Comprehension \u2013 passages on history, society, literature, science, environment, mythology, technology & culture (question paper text in English)", imp: true }
+        ]
+      },
+      {
+        subject: "Mental Reasoning",
+        badge: "20 Qs / 20 Marks",
+        isMains: false,
+        topics: [
+          { name: "Analogy", imp: true },
+          { name: "Series Completion", imp: true },
+          { name: "Coding-Decoding", imp: true },
+          { name: "Ranking & Arrangement Problems", imp: true }
+        ]
+      },
+      {
+        subject: "CBAT (Aptitude Test \u2013 Stage 2)",
+        badge: "30% of merit",
+        isMains: false,
+        topics: [
+          { name: "Not a written syllabus: CEN 08/2026 gives no test-battery list or question count", imp: false },
+          { name: "Shortlist: 8\u00d7 RRB-wise vacancies, community-wise (UR, OBC-NCL, SC, ST, EWS incl. Ex-Servicemen)", imp: false },
+          { name: "Qualify with T-score \u2265 42 in EACH battery (all communities)", imp: true },
+          { name: "Questions & options in English and Hindi only", imp: false },
+          { name: "Bring original vision certificate (Annexure VI / VI-A) or you cannot sit the CBAT", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "Station Master: Qualifying Marks & Reference Cutoffs",
+    cutoffHeaders: ["Parameter", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["CBT minimum qualifying (Out of 100)", "40", "30", "40", "30", "25"],
+      ["CBAT minimum T-score (each battery)", "42", "42", "42", "42", "42"],
+      ["Reference: old NTPC CBAT shortlisting, RRB Mumbai", "79.20", "77.29", "77.29", "70.37", "68.39"]
+    ],
+    cutoffNote: "*This is the first Station Master exam under the new pattern, so no official CBT or final cutoff exists yet. The last row is old NTPC-pattern data (normalised marks) for reference only.",
+    more: [{"t": "Old NTPC Pattern: Station Master CBAT Shortlisting (Reference)", "g": "Reference", "h": ["Zone", "UR", "OBC", "EWS", "SC", "ST"], "r": [["RRB Mumbai (2cr)", "79.20", "77.29", "77.29", "70.37", "68.39"]], "n": "Normalised marks under the old two-stage NTPC pattern. UR range across zones: 70.94 (Guwahati) to 81.89 (Bilaspur). The new single CBT (out of 100) has no published cutoff yet, so do not read these as a target score."}, {"t": "Final Merit Cutoff", "g": "Not yet released", "h": ["Item", "Detail"], "r": [["Final merit", "70% CBT + 30% CBAT"], ["Status", "First exam under the new pattern, so final cutoff will be released with the result"]], "n": ""}]
+  },
+  {
+    id: "rrb-ntpc-grad",
+    sector: "railway",
+    icon: "icon-railway",
+    tag: "Graduate Level",
+    titleEn: "RRB NTPC — Graduate Level Posts",
+    titleHi: "RRB NTPC — स्नातक स्तरीय पद (Graduate Level)",
+    subEn: "Chief Commercial cum Ticket Supervisor, Goods Train Manager, Senior Clerk cum Typist, Junior Account Assistant cum Typist (Station Master is now a separate exam)",
+    subHi: "चीफ कमर्शियल कम टिकट सुपरवाइज़र, गुड्स ट्रेन मैनेजर, सीनियर क्लर्क कम टाइपिस्ट, जूनियर अकाउंट असिस्टेंट कम टाइपिस्ट (स्टेशन मास्टर अब अलग परीक्षा है)",
+    qual: "Bachelor's Degree",
+    merit: "CBT-2 (120 Marks) + Typing (Clerk Posts)",
+    neg: "-1/3 Negative Marking",
+    phases: [
+      { title: "Stage 1: CBT-1", desc: "100 Qs • 100 Marks • 90 Mins (Screening)" },
+      { title: "Stage 2: CBT-2", desc: "120 Qs • 120 Marks • 90 Mins (Merit Deciding)" },
+      { title: "Stage 3: Typing Test", desc: "Typing skill test for Senior Clerk / Junior Account Assistant posts (qualifying)" },
+      { title: "Stage 4: DV & Medical", desc: "Document Verification & medical as per post standard. Station Master is recruited separately (CEN 08/2026)" }
+    ],
+    patterns: [
+      {
+        title: "CBT-1 Pattern (No Sectional Timer)",
+        timer: "90 Mins",
+        headers: ["Subject", "Qs", "Marks", "Negative"],
+        rows: [
+          ["General Awareness", "40", "40", "-1/3"],
+          ["Mathematics", "30", "30", "-1/3"],
+          ["General Intelligence & Reasoning", "30", "30", "-1/3"]
+        ],
+        total: ["Total (Qualifying)", "100", "100", "90 Mins"]
+      },
+      {
+        title: "CBT-2 Pattern (Merit Deciding)",
+        timer: "90 Mins",
+        headers: ["Subject", "Qs", "Marks", "Negative"],
+        rows: [
+          ["General Awareness", "50", "50", "-1/3"],
+          ["Mathematics", "35", "35", "-1/3"],
+          ["General Intelligence & Reasoning", "35", "35", "-1/3"]
+        ],
+        total: ["Total (Merit)", "120", "120", "90 Mins"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "General Awareness (50 Marks in CBT-2)",
+        badge: "Highest Weightage",
+        isMains: true,
+        topics: [
+          { name: "Current Affairs (National, International, Sports, Awards)", imp: true },
+          { name: "General Science (Physics, Chemistry, Biology up to Class 10)", imp: true },
+          { name: "Indian History & Freedom Struggle", imp: true },
+          { name: "Indian Polity & Constitution", imp: true },
+          { name: "Indian & World Geography", imp: false },
+          { name: "Indian Economy, Budget & Five-Year Plans", imp: false },
+          { name: "Static GK (ISRO, DRDO, UN Organizations, Art & Culture)", imp: true },
+          { name: "Basics of Computers & Environmental Issues", imp: false }
+        ]
+      },
+      {
+        subject: "Mathematics (All Chapters)",
+        badge: "35 Marks in CBT-2",
+        isMains: false,
+        topics: [
+          { name: "Number System, Decimals & Fractions", imp: true },
+          { name: "LCM & HCF, Ratio & Proportion", imp: true },
+          { name: "Percentage, Profit & Loss", imp: true },
+          { name: "Simple & Compound Interest", imp: false },
+          { name: "Time & Work, Time & Distance", imp: true },
+          { name: "Elementary Algebra", imp: false },
+          { name: "Geometry & Trigonometry", imp: false },
+          { name: "Elementary Statistics (Mean, Median, Mode, Range)", imp: true },
+          { name: "Mensuration & Data Interpretation", imp: false }
+        ]
+      },
+      {
+        subject: "General Intelligence & Reasoning",
+        badge: "35 Marks in CBT-2",
+        isMains: false,
+        topics: [
+          { name: "Analogies & Number/Alphabet Series", imp: true },
+          { name: "Coding & Decoding", imp: true },
+          { name: "Mathematical Operations & Relationships", imp: false },
+          { name: "Syllogism & Venn Diagrams", imp: true },
+          { name: "Statement-Conclusion & Course of Action", imp: true },
+          { name: "Data Sufficiency & Jumbling", imp: false },
+          { name: "Seating Arrangement, Puzzles & Direction", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "RRB NTPC Zone-Wise Normalised Cutoff Trends",
+    cutoffHeaders: ["Stage & Zone Type", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["CBT-1 (High Zones: Ajmer, Patna, Prayagraj)", "82 - 88", "78 - 85", "76 - 83", "70 - 78", "64 - 73"],
+      ["CBT-1 (Moderate Zones: Bhopal, Mumbai, Bilaspur)", "75 - 82", "71 - 78", "68 - 76", "62 - 70", "55 - 64"],
+      ["CBT-1 (UR zone range, CEN 06/2025)", "69.51 - 89.56", "—", "—", "—", "—"]
+    ],
+    cutoffNote: "*Station Master is no longer part of NTPC Graduate recruitment. See the separate RRB Station Master exam (CEN 08/2026).",
+    more: [{"t": "Final Cutoff 2025-26: Zone-wise Samples (Normalised)", "g": "Final Merit", "h": ["Zone (sample)", "UR", "OBC", "EWS", "SC", "ST"], "r": [["RRB Guwahati (NFR, cat. 1)", "84.96", "82.60", "82.60", "79.06", "77.88"], ["RRB Ajmer (NWR, cat. 1)", "83.18", "80.61", "81.82", "79.39", "76.97"], ["RRB Kolkata (ER, cat. 1)", "82.30", "81.42", "80.83", "78.76", "75.22"], ["RRB Bhubaneswar (ECoR, cat. 1)", "78.68", "80.61", "77.88", "73.27", "70.30"], ["RRB Mumbai (CR, cat. 2)", "73.85", "72.85", "72.95", "70.36", "67.04"]], "n": "Samples only: the full table has about 80 zone and post-category rows. Check your RRB's final cutoff PDF."}]
+  },
+  {
+    id: "rrb-ntpc-ug",
+    sector: "railway",
+    icon: "icon-railway",
+    tag: "12th Pass (10+2)",
+    titleEn: "RRB NTPC — Undergraduate Level (12th Pass)",
+    titleHi: "RRB NTPC — अंडरग्रेजुएट स्तर (12वीं पास)",
+    subEn: "Commercial cum Ticket Clerk, Junior Clerk cum Typist, Accounts Clerk, Trains Clerk",
+    subHi: "कमर्शियल कम टिकट क्लर्क, जूनियर क्लर्क कम टाइपिस्ट, अकाउंट्स क्लर्क",
+    qual: "12th Pass (10+2)",
+    merit: "CBT-2 (120 Marks) + Typing (For Clerk)",
+    neg: "-1/3 Negative Marking",
+    phases: [
+      { title: "Stage 1: CBT-1", desc: "100 Qs • 100 Marks • 90 Mins" },
+      { title: "Stage 2: CBT-2", desc: "120 Qs • 120 Marks • 90 Mins" },
+      { title: "Stage 3: Typing Test", desc: "30 WPM English / 25 WPM Hindi (No Typing for Ticket Clerk)" }
+    ],
+    patterns: [
+      {
+        title: "CBT-1 & CBT-2 Structure",
+        timer: "90 Mins Each",
+        headers: ["Exam Stage", "GA", "Maths", "Reasoning", "Total"],
+        rows: [
+          ["CBT-1 (Screening)", "40", "30", "30", "100 Marks"],
+          ["CBT-2 (Merit)", "50", "35", "35", "120 Marks"]
+        ],
+        total: ["Negative Marking", "-1/3", "-1/3", "-1/3", "—"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Complete CBT-1 & CBT-2 Syllabus (10+2 Standard)",
+        badge: "All 3 Subjects",
+        isMains: false,
+        topics: [
+          { name: "GA: Current Affairs, General Science, Static GK", imp: true },
+          { name: "GA: Indian History, Polity, Geography, Economy", imp: true },
+          { name: "Maths: Number System, Percentage, Ratio, Profit-Loss, SI/CI", imp: true },
+          { name: "Maths: Time-Work, Speed-Distance, Mensuration, Statistics", imp: true },
+          { name: "Reasoning: Series, Coding, Syllogism, Statement-Conclusion, Puzzles", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "RRB NTPC 12th Level Cutoff Range",
+    cutoffHeaders: ["Stage", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["CBT-1 (UR zone range, CEN 07/2025)", "74.33 - 86.20", "—", "—", "—", "—"],
+      ["CBT-2 (zone range, CEN 07/2025)", "72.75 - 94.49", "71.88 - 93.33", "56.23 - 89.27", "66.08 - 90.72", "57.68 - 78.26"]
+    ],
+    cutoffNote: "*Commercial cum Ticket Clerk has the highest cutoff because it requires no typing test.",
+    more: [{"t": "CBT-1 & CBT-2 Zone-wise Range (CEN 07/2025)", "g": "Verified range", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["CBT-1 (UR only)", "74.33 - 86.20", "—", "—", "—", "—"], ["CBT-2", "72.75 - 94.49", "71.88 - 93.33", "56.23 - 89.27", "66.08 - 90.72", "57.68 - 78.26"]], "n": "Highest cutoff: Ajmer. Lowest: Bhubaneswar. Final merit is CBT-2 marks, with the typing test qualifying."}]
+  },
+  {
+    id: "rrb-groupd",
+    sector: "railway",
+    icon: "icon-railway",
+    tag: "10th Pass / ITI",
+    titleEn: "RRB Group D (Level-1 Posts)",
+    titleHi: "RRB ग्रुप D (लेवल-1 पद)",
+    subEn: "Track Maintainer Grade-IV, Helper/Assistant in Electrical, Mechanical, S&T & Pointsman",
+    subHi: "ट्रैक मेंटेनर, हेल्पर/असिस्टेंट और पॉइंट्समैन",
+    qual: "10th Pass / ITI",
+    merit: "Single CBT (100 Marks) + Qualifying PET",
+    neg: "-1/3 Negative Marking",
+    phases: [
+      { title: "Stage 1: Single CBT", desc: "100 Qs • 100 Marks • 90 Mins" },
+      { title: "Stage 2: PET Physical", desc: "35kg Weight Carry (100m in 2m) + 1000m Run in 4m 15s (Male)" },
+      { title: "Stage 3: DV & Medical", desc: "B1 / C1 Medical Standard" }
+    ],
+    patterns: [
+      {
+        title: "Single-Stage CBT Pattern",
+        timer: "90 Mins",
+        headers: ["Subject", "Qs", "Marks", "Negative"],
+        rows: [
+          ["General Science (Class 10 NCERT)", "25", "25", "-1/3"],
+          ["Mathematics", "25", "25", "-1/3"],
+          ["General Intelligence & Reasoning", "30", "30", "-1/3"],
+          ["General Awareness & Current Affairs", "20", "20", "-1/3"]
+        ],
+        total: ["Total", "100", "100", "90 Mins"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "General Science (Class 10 NCERT — High Priority)",
+        badge: "25 Qs / 25 Marks",
+        isMains: true,
+        topics: [
+          { name: "Physics: Light (Mirror/Lens), Electricity, Ohm's Law, Magnetism", imp: true },
+          { name: "Physics: Work, Power, Energy, Motion, Gravitation, Sound", imp: true },
+          { name: "Chemistry: Periodic Table, Acids-Bases-Salts, Metals & Non-Metals", imp: true },
+          { name: "Chemistry: Chemical Reactions & Carbon Compounds", imp: false },
+          { name: "Biology: Cell, Tissues, Human Systems, Nutrition, Genetics", imp: true }
+        ]
+      },
+      {
+        subject: "Maths, Reasoning & Current Affairs",
+        badge: "75 Marks",
+        isMains: false,
+        topics: [
+          { name: "Maths: Number System, BODMAS, Percentage, Ratio, Profit/Loss, SI/CI", imp: true },
+          { name: "Maths: Time-Work, Speed-Distance, Mensuration, Geometry, Age", imp: false },
+          { name: "Reasoning: Series, Coding, Syllogism, Venn Diagram, Statement-Conclusion", imp: true },
+          { name: "GA: Sports, Awards, Govt Schemes, Railway Current Affairs", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "RRB Group D Zone-Wise Normalised Cutoff (Out of 100)",
+    cutoffHeaders: ["Zone Trend", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["CEN 09/2025 zone range", "77.29 - 84.17", "76.45 - 82.79", "68.23 - 77.92", "69.64 - 77.45", "58.63 - 73.99"]
+    ],
+    cutoffNote: "*NCERT Class 9 & 10 Science numericals and conceptual questions are the biggest differentiator.",
+    more: [{"t": "Previous Cycle (2024-26) Zone Range", "g": "Reference", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Zone range", "70.29 - 80.23", "64.87 - 78.28", "60.40 - 75.19", "58.94 - 73.86", "58.19 - 71.53"]], "n": "Lowest UR: Bangalore. Highest UR: Kolkata. Final merit = normalised CBT marks; PET is qualifying."}, {"t": "CEN 09/2025 Zone Extremes", "g": "Latest", "h": ["Category", "Lowest zone", "Highest zone"], "r": [["UR", "Ahmedabad 77.29", "Kolkata 84.17"], ["OBC", "Ahmedabad 76.45", "Chennai 82.79"], ["EWS", "Chennai 68.23", "Gorakhpur 77.92"], ["SC", "Bhubaneswar 69.64", "Kolkata 77.45"], ["ST", "Bhubaneswar 58.63", "Ajmer 73.99"]], "n": ""}]
+  },
+  {
+    id: "rrb-alp",
+    sector: "railway",
+    icon: "icon-railway",
+    tag: "Technical / ITI",
+    titleEn: "RRB ALP (Assistant Loco Pilot) & Technician",
+    titleHi: "RRB ALP (असिस्टेंट लोको पायलट) और तकनीशियन",
+    subEn: "Train Driving Cadre (ALP) & Technical Workshop/Signal Maintenance Posts",
+    subHi: "ट्रेन ड्राइविंग कैडर (ALP) और तकनीशियन पद",
+    qual: "10th + ITI / Diploma / B.Tech (Tech: 10+2 PCM)",
+    merit: "70% CBT-2 Part A + 30% CBAT (ALP)",
+    neg: "-1/3 Negative Marking",
+    phases: [
+      { title: "Stage 1: CBT-1", desc: "75 Qs • 60 Mins (Qualifying Screening)" },
+      { title: "Stage 2: CBT-2 Part A", desc: "100 Qs • 90 Mins (Merit Deciding)" },
+      { title: "Stage 3: CBT-2 Part B", desc: "75 Qs Trade Test • 60 Mins (35% Qualifying)" },
+      { title: "Stage 4: CBAT + A1 Medical", desc: "Psycho Test + 6/6 Vision Medical" }
+    ],
+    patterns: [
+      {
+        title: "CBT-2 Part A (Merit) & Part B (Trade)",
+        timer: "90m + 60m",
+        headers: ["Paper / Subject", "Qs", "Marks", "Time"],
+        rows: [
+          ["Part A: Mathematics", "20", "20", "90 Mins (shared)"],
+          ["Part A: General Intelligence & Reasoning", "25", "25", "—"],
+          ["Part A: Basic Science & Engineering", "40", "40", "—"],
+          ["Part A: General Awareness & CA", "15", "15", "—"],
+          ["Part B: Relevant Trade Syllabus", "75", "75", "60 Mins (35% Qual)"]
+        ],
+        total: ["Merit Base (Part A)", "100", "100", "90 Mins"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Basic Science & Engineering (40 Marks — Key Subject)",
+        badge: "40% Merit Weight",
+        isMains: true,
+        topics: [
+          { name: "Engineering Drawing (Projections, Views, Drawing Instruments, Lines)", imp: true },
+          { name: "Units, Measurements, Mass, Weight & Density", imp: true },
+          { name: "Work, Power & Energy", imp: true },
+          { name: "Speed & Velocity, Heat & Temperature", imp: true },
+          { name: "Basic Electricity, Levers & Simple Machines", imp: true },
+          { name: "Occupational Safety & Health, Environment & IT Literacy", imp: false }
+        ]
+      },
+      {
+        subject: "Maths, Reasoning & Trade Test",
+        badge: "CBT-1 & CBT-2",
+        isMains: false,
+        topics: [
+          { name: "Arithmetic, Algebra, Geometry, Trigonometry & Mensuration", imp: true },
+          { name: "Analogy, Series, Coding, Syllogism, Data Sufficiency", imp: true },
+          { name: "ITI Trade Syllabus (Electrician / Fitter / Electronics / Mechanic)", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "RRB ALP CBT-2 Part A Cutoff Range (Out of 100)",
+    cutoffHeaders: ["Zone Trend", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["CBT-2 zone range (2025, normalised)", "40.09 - 72.09", "30.02 - 66.26", "40.00 - 56.30", "30.02 - 50.45", "25.00 - 44.09"]
+    ],
+    cutoffNote: "*Note: Technician Grade-I Signal has a separate single CBT with Computer & Physics/Electronics weightage.",
+    more: [{"t": "CBT-2 Qualifying Standards (2025)", "g": "Qualifying", "h": ["Stage", "UR", "OBC", "SC", "ST"], "r": [["Part A minimum", "40%", "30%", "30%", "25%"], ["Part B (trade) minimum", "35%", "35%", "35%", "35%"], ["CBAT", "T-score 42 in each battery", "same", "same", "same"]], "n": "Final merit = 70% CBT-2 Part A + 30% CBAT."}, {"t": "CBT-2 Part A: Cutoff Range Across Zones (2025)", "g": "Final Merit", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Lowest zone", "40.09 (Chandigarh)", "30.02 (Chandigarh)", "40.00 (Bilaspur)", "30.02 (Chandigarh)", "25.00 (Allahabad)"], ["Highest zone", "72.09 (Muzaffarpur)", "66.26 (Muzaffarpur)", "56.30 (Muzaffarpur)", "50.45 (Muzaffarpur)", "44.09 (Bhubaneswar)"]], "n": "Normalised marks as published; scale not stated in the source."}]
+  },
+
+  /* ==================== BANKING & INSURANCE EXAMS (7) ==================== */
+  {
+    id: "ibps-po",
+    sector: "bank",
+    icon: "icon-bank",
+    tag: "Bank Officer",
+    titleEn: "IBPS PO (Probationary Officer / Management Trainee)",
+    titleHi: "IBPS PO (प्रोबेशनरी ऑफिसर / मैनेजमेंट ट्रेनी)",
+    subEn: "Scale-I Officer Recruitment across 11 Public Sector Banks",
+    subHi: "11 सार्वजनिक क्षेत्र के बैंकों में स्केल-I अधिकारी भर्ती",
+    qual: "Bachelor's Degree",
+    merit: "80% Mains (225) + 20% Interview (100)",
+    neg: "-0.25 Marks",
+    phases: [
+      { title: "Phase 1: Prelims CBT", desc: "100 Marks • 60 Mins (Sectional Timer + Sectional Cutoff)" },
+      { title: "Phase 2: Mains + Descriptive", desc: "200 Obj + 25 Descriptive = 225 Marks • 3 Hrs 30 Mins" },
+      { title: "Phase 3: Interview", desc: "100 Marks (Minimum 40% Qualifying)" }
+    ],
+    patterns: [
+      {
+        title: "Prelims Pattern (20m Sectional Timer)",
+        timer: "60 Mins",
+        headers: ["Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["English Language", "30", "30", "20 Mins"],
+          ["Quantitative Aptitude", "35", "35", "20 Mins"],
+          ["Reasoning Ability", "35", "35", "20 Mins"]
+        ],
+        total: ["Total (Qualifying)", "100", "100", "60 Mins"]
+      },
+      {
+        title: "Mains Pattern (Objective + Descriptive)",
+        timer: "3 Hrs 30 Mins",
+        headers: ["Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["Reasoning & Computer Aptitude", "45", "60", "60 Mins"],
+          ["General / Economy / Banking Awareness", "40", "40", "35 Mins"],
+          ["English Language", "35", "40", "40 Mins"],
+          ["Data Analysis & Interpretation", "35", "60", "45 Mins"],
+          ["Descriptive (1 Letter + 1 Essay)", "2", "25", "30 Mins"]
+        ],
+        total: ["Total Mains", "157", "225", "3h 30m"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Quantitative Aptitude & Data Interpretation",
+        badge: "Prelims & Mains",
+        isMains: false,
+        topics: [
+          { name: "Simplification & Approximation (10 Qs in Prelims)", imp: true },
+          { name: "Missing & Wrong Number Series", imp: true },
+          { name: "Quadratic Equations (Inequalities)", imp: true },
+          { name: "Bar, Line, Pie, Tabular & Radar DI", imp: true },
+          { name: "Caselet DI & Arithmetic-Based DI [Mains]", imp: true },
+          { name: "Data Sufficiency & Quantity Comparison (Q1/Q2) [Mains]", imp: true },
+          { name: "Percentage, Ratio, Profit & Loss, Partnership", imp: false },
+          { name: "Time & Work, Pipe & Cistern, Boat & Stream", imp: false },
+          { name: "Mixture-Alligation, SI/CI, Probability & Mensuration", imp: false }
+        ]
+      },
+      {
+        subject: "Reasoning & Computer Aptitude",
+        badge: "65% Puzzles",
+        isMains: false,
+        topics: [
+          { name: "Floor, Flat-Floor & Box Puzzles", imp: true },
+          { name: "Linear, Parallel Row & Circular Seating Arrangement", imp: true },
+          { name: "Scheduling (Month, Date, Year, Designation) Puzzles", imp: true },
+          { name: "Syllogism (Only a Few) & Coded Inequalities", imp: true },
+          { name: "Blood Relations, Direction Sense & Order-Ranking", imp: false },
+          { name: "Alphanumeric Series & Chinese Coding-Decoding", imp: false },
+          { name: "Machine Input-Output & Coded Blood Relations [Mains]", imp: true },
+          { name: "Critical Reasoning (Statement-Assumption/Inference) [Mains]", imp: true }
+        ]
+      },
+      {
+        subject: "English Language & Descriptive",
+        badge: "Prelims & Mains",
+        isMains: false,
+        topics: [
+          { name: "Reading Comprehension (Economy, Banking & Social Issues)", imp: true },
+          { name: "Cloze Test & Para Jumbles (Sentence Rearrangement)", imp: true },
+          { name: "Error Spotting & Phrase Replacement", imp: true },
+          { name: "Word Swap, Match the Column & Double Fillers", imp: false },
+          { name: "Descriptive Essay (250 Words) & Formal Letter (150 Words) [Mains]", imp: true }
+        ]
+      },
+      {
+        subject: "General, Economy & Banking Awareness",
+        badge: "Mains Gamechanger",
+        isMains: true,
+        topics: [
+          { name: "Last 6 Months Current Affairs & Banking News", imp: true },
+          { name: "RBI Circulars, Monetary Policy, Repo/CRR/SLR, Digital Rupee", imp: true },
+          { name: "Union Budget & Economic Survey Highlights", imp: true },
+          { name: "Banking Terms (NPA, Basel Norms, SARFAESI, UPI, Priority Sector)", imp: true },
+          { name: "National/International Summits, MoUs, Appointments & Schemes", imp: false }
+        ]
+      }
+    ],
+    cutoffTitle: "IBPS PO Prelims Cutoff (Last 5 Years — Out of 100)",
+    cutoffHeaders: ["Year", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["2026", "49.68", "49.68", "49.68", "46.93", "40.72"],
+      ["2025", "49.21", "49.21", "49.21", "45.96", "40.96"],
+      ["2024", "48.50", "48.50", "48.50", "48.00", "41.00"],
+      ["2023", "54.25", "54.25", "54.25", "49.50", "43.00"],
+      ["2022", "49.75", "49.75", "49.75", "46.75", "40.50"]
+    ],
+    cutoffNote: "*IBPS PO Mains Cutoffs (out of 225) range between 63.00 and 76.50 for UR.",
+    more: [{"t": "Mains & Final Cutoff (2025, XV)", "g": "Verified", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Mains cutoff (Out of 225)", "75.75", "75.75", "72.50", "59.00", "51.75"], ["Final: minimum score allotted (Out of 100)", "46.11", "44.04", "43.64", "38.53", "36.73"], ["Final: maximum score allotted (Out of 100)", "64.64", "56.36", "51.89", "53.87", "51.44"]], "n": "Final = 80% Mains + 20% Interview. Minimum is the lowest score that got a bank."}]
+  },
+  {
+    id: "sbi-po",
+    sector: "bank",
+    icon: "icon-sbi",
+    tag: "SBI Officer",
+    titleEn: "SBI PO (State Bank of India Probationary Officer)",
+    titleHi: "SBI PO (भारतीय स्टेट बैंक प्रोबेशनरी ऑफिसर)",
+    subEn: "India's Premier Banking Officer Cadre — No Sectional Cutoff Rule",
+    subHi: "भारतीय स्टेट बैंक में अधिकारी भर्ती (कोई सेक्शनल कट-ऑफ नहीं)",
+    qual: "Bachelor's Degree",
+    merit: "75% Mains (250) + 25% Phase-III (50)",
+    neg: "-0.25 Marks",
+    phases: [
+      { title: "Phase 1: Prelims CBT", desc: "100 Marks • 60 Mins (20-Min Sectional Timer, NO Sectional Cutoff)" },
+      { title: "Phase 2: Mains + Descriptive", desc: "200 Obj + 50 Descriptive = 250 Marks" },
+      { title: "Phase 3: Psychometric + GE + Interview", desc: "Group Exercise (20) + Interview (30)" }
+    ],
+    patterns: [
+      {
+        title: "Mains Pattern (250 Marks Total)",
+        timer: "3 Hrs 30 Mins",
+        headers: ["Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["Reasoning & Computer Aptitude", "45", "60", "60 Mins"],
+          ["Data Analysis & Interpretation", "35", "60", "45 Mins"],
+          ["General / Economy / Banking Awareness", "40", "40", "35 Mins"],
+          ["English Language", "35", "40", "40 Mins"],
+          ["Descriptive Test (Letter + Essay)", "2", "50", "30 Mins"]
+        ],
+        total: ["Total Mains", "157", "250", "3h 30m"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "SBI PO Mains High-Level Chapters",
+        badge: "High Difficulty",
+        isMains: true,
+        topics: [
+          { name: "Data Analysis: Funnel, Scattered, Candle-Stick & Variable DI", imp: true },
+          { name: "Reasoning: Coded Puzzles, Machine Input-Output, Logical Reasoning", imp: true },
+          { name: "Banking & Economy: RBI Reports, Financial Inclusion, Govt Schemes", imp: true },
+          { name: "English: Inference-Based RC, Para Completion, Connectors", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "SBI PO Prelims Cutoff (Last 5 Cycles — Out of 100)",
+    cutoffHeaders: ["Cycle", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["2026", "66.25", "66.00", "64.75", "58.75", "52.75"],
+      ["2025", "66.75", "65.50", "64.50", "59.25", "51.50"],
+      ["2024", "61.75", "60.50", "60.25", "55.00", "49.00"],
+      ["2023", "59.25", "59.25", "59.25", "53.00", "47.50"],
+      ["2022", "59.50", "58.25", "59.50", "52.50", "47.75"]
+    ],
+    cutoffNote: "*Because there is no sectional cutoff, strong subjects can compensate for a tough section.",
+    more: [{"t": "Mains Cutoff (as published)", "g": "Mains", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["2025", "75", "69.5", "75", "62.75", "62.51"], ["2024", "87.5", "75", "87.5", "75", "75"], ["2023", "70", "62.25", "70", "57.5", "57.5"], ["2022", "88.93", "80.96", "84.6", "73.83", "66.86"], ["2021", "94.85", "86.54", "90.01", "77.32", "75.01"]], "n": "Marks as published; the scale changed between cycles, so compare trends rather than exact values."}, {"t": "Final Cutoff (Mains + Phase-III, as published)", "g": "Final Merit", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["2025", "46.79", "41.84", "41.16", "37.84", "31.59"], ["2024", "46.24", "40.96", "36.85", "32.50", "33.36"], ["2023", "44.60", "39.73", "36.03", "37.15", "36.45"], ["2022", "48.12", "43.37", "43.01", "40.81", "38.42"], ["2021", "53.40", "47.41", "47.94", "44.93", "41.55"]], "n": ""}]
+  },
+  {
+    id: "bank-clerk",
+    sector: "bank",
+    icon: "icon-bank",
+    tag: "No Interview",
+    titleEn: "IBPS Clerk & SBI Clerk (Junior Associate)",
+    titleHi: "IBPS क्लर्क और SBI क्लर्क (जूनियर एसोसिएट)",
+    subEn: "Customer Support & Sales — Direct Selection through Mains (No Interview)",
+    subHi: "बैंक क्लर्क भर्ती — बिना इंटरव्यू के सीधे मेन्स परीक्षा से चयन",
+    qual: "Bachelor's Degree + Local Language",
+    merit: "100% Mains Exam (200 Marks)",
+    neg: "-0.25 Marks",
+    phases: [
+      { title: "Phase 1: Prelims CBT", desc: "100 Qs • 100 Marks • 60 Mins (Qualifying)" },
+      { title: "Phase 2: Mains CBT", desc: "190 Qs • 200 Marks • 2 Hrs 40 Mins (Final Merit)" },
+      { title: "Phase 3: Local Language Test (LPT)", desc: "Qualifying (Exempted if studied in 10th/12th)" }
+    ],
+    patterns: [
+      {
+        title: "Prelims & Mains Structure",
+        timer: "60m / 160m",
+        headers: ["Stage & Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["Prelims: English (30) + Num. Ability (35) + Reas (35)", "100", "100", "60m (20m each)"],
+          ["Mains: General / Financial Awareness", "50", "50", "35 Mins"],
+          ["Mains: General English", "40", "40", "35 Mins"],
+          ["Mains: Quantitative Aptitude", "50", "50", "45 Mins"],
+          ["Mains: Reasoning Ability & Computer Aptitude", "50", "60", "45 Mins"]
+        ],
+        total: ["Mains Final Merit", "190", "200", "2 Hrs 40 Mins"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Speed-Focused Prelims & Mains Chapters",
+        badge: "High Accuracy Needed",
+        isMains: false,
+        topics: [
+          { name: "Simplification (15 Qs), Number Series (5 Qs), Quadratic Eq. (5 Qs)", imp: true },
+          { name: "Prelims Puzzles (4 Sets = 20 Qs), Syllogism, Inequality, Alphanumeric", imp: true },
+          { name: "Mains: Tabular/Line/Caselet DI & Arithmetic Word Problems", imp: true },
+          { name: "Mains: Last 6 Months Current Affairs & Static Banking", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "IBPS & SBI Clerk State-Wise Cutoff Range",
+    cutoffHeaders: ["Stage", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["Prelims (Out of 100)", "74 - 86", "72 - 84", "70 - 83", "64 - 76", "55 - 70"],
+      ["Mains Final (Out of 200)", "78 - 96", "74 - 92", "72 - 90", "62 - 80", "52 - 74"]
+    ],
+    cutoffNote: "*States like MP, Maharashtra, Gujarat & Karnataka often have moderate cutoffs compared to Punjab/Haryana.",
+    more: [{"t": "Final Merit Cutoff", "g": "State-wise", "h": ["Item", "Detail"], "r": [["Merit basis", "Mains marks only (no interview), so Mains cutoff = final cutoff"], ["Published as", "State-wise and category-wise in the IBPS / SBI result PDF"], ["Tip", "Check your chosen state's PDF: cutoffs differ widely between states"]], "n": "I could not verify a recent all-state table from a readable source, so no figures are listed here."}]
+  },
+  {
+    id: "ibps-rrb",
+    sector: "bank",
+    icon: "icon-bank",
+    tag: "Hindi Option Available",
+    titleEn: "IBPS RRB (Officer Scale-I & Office Assistant)",
+    titleHi: "IBPS RRB (ग्रामीण बैंक PO और क्लर्क)",
+    subEn: "Regional Rural Banks — No English in Prelims & Hindi Option in Mains",
+    subHi: "क्षेत्रीय ग्रामीण बैंक — प्रीलिम्स में अंग्रेजी नहीं, मेन्स में हिंदी का विकल्प",
+    qual: "Bachelor's Degree",
+    merit: "Scale-I: Mains + Interview | Clerk: Mains Only",
+    neg: "-0.25 Marks",
+    phases: [
+      { title: "Phase 1: Prelims CBT", desc: "Reasoning (40, 25 Mins) + Quant (40, 20 Mins) = 80 Marks in 45 Mins (NO English)" },
+      { title: "Phase 2: Mains CBT", desc: "200 Qs • 200 Marks • 2 Hours (Choice of English OR Hindi)" },
+      { title: "Phase 3: Interview (PO Only)", desc: "100 Marks for Officer Scale-I (No Interview for Office Assistant)" }
+    ],
+    patterns: [
+      {
+        title: "Prelims & Mains Pattern",
+        timer: "45m / 2 Hrs",
+        headers: ["Stage & Subject", "Qs", "Marks", "Time"],
+        rows: [
+          ["Prelims: Reasoning (40) — 25 Mins + Quantitative Aptitude (40) — 20 Mins", "80", "80", "45 Mins (sectional)"],
+          ["Mains: Reasoning (40 Qs / 50 Marks)", "40", "50", "2 Hrs (shared)"],
+          ["Mains: Quantitative Aptitude (40 Qs / 50 Marks)", "40", "50", "—"],
+          ["Mains: General Awareness (40) + Eng/Hindi (40)", "80", "80", "—"],
+          ["Mains: Computer Knowledge (40 Qs / 20 Marks)", "40", "20", "—"]
+        ],
+        total: ["Mains Total", "200", "200", "2 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "IBPS RRB Special Chapters (Hindi + Computer)",
+        badge: "200 Marks Mains",
+        isMains: true,
+        topics: [
+          { name: "Hindi Language: गद्यांश, रिक्त स्थान, त्रुटि, मुहावरे, वाक्य व्यवस्थीकरण", imp: true },
+          { name: "Computer Knowledge: Hardware, Software, DBMS, Networking, MS Office, Shortcuts", imp: true },
+          { name: "Quant & Reasoning: Puzzles, DI, Simplification, Series, Arithmetic", imp: true },
+          { name: "GA: Rural Banking (NABARD, Priority Sector, KCC), Current Affairs", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "IBPS RRB Prelims Cutoff Range (Out of 80 — State-Wise)",
+    cutoffHeaders: ["Post", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["Officer Scale-I (RRB PO)", "53 - 63", "52 - 62", "51 - 61", "45 - 55", "39 - 49"],
+      ["Office Assistant (RRB Clerk)", "70 - 77", "69 - 76", "68 - 75", "62 - 70", "54 - 64"]
+    ],
+    cutoffNote: "*Ideal exam for candidates strong in Hindi, Quant & Reasoning.",
+    more: [{"t": "Office Assistant Mains 2024: State Samples (Out of 100)", "g": "Verified samples", "h": ["State", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Bihar", "67.03", "60.60", "58.67", "52.75", "42.16"], ["West Bengal", "69.13", "62.38", "64.60", "58.25", "57.03"], ["Andhra Pradesh", "64.69", "57.28", "56.69", "56.66", "52.03"], ["Tamil Nadu", "66.48", "60.13", "58.25", "56.94", "48.63"]], "n": "Officer Scale-I final cutoffs were not available in a readable source; see the IBPS RRB result PDF."}]
+  },
+  {
+    id: "lic-aao",
+    sector: "bank",
+    icon: "icon-insurance",
+    tag: "Insurance Class-I",
+    titleEn: "LIC AAO (Assistant Administrative Officer)",
+    titleHi: "LIC AAO (सहायक प्रशासनिक अधिकारी — बीमा)",
+    subEn: "Life Insurance Corporation of India — Gazetted-Equivalent Class-I Officer",
+    subHi: "भारतीय जीवन बीमा निगम (LIC) में क्लास-I अधिकारी भर्ती",
+    qual: "Bachelor's Degree",
+    merit: "Mains (300 Marks) + Interview (60 Marks)",
+    neg: "Generalist: No Negative Marking (Specialist: -0.25)",
+    phases: [
+      { title: "Phase 1: Prelims CBT", desc: "100 Qs • 70 Merit Marks (English Qualifying) • 60 Mins" },
+      { title: "Phase 2: Mains + Descriptive", desc: "300 Obj Marks + 25 Qualifying Descriptive • 2 Hrs 30 Mins" },
+      { title: "Phase 3: Interview & Medical", desc: "60 Marks Interview + Pre-Recruitment Medical" }
+    ],
+    patterns: [
+      {
+        title: "Prelims & Mains Pattern (English Qualifying in Both)",
+        timer: "60m / 150m",
+        headers: ["Stage & Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["Prelims: Reasoning (35) + Quant (35) [Merit]", "70", "70", "40m (20m each)"],
+          ["Prelims: English Language (Qualifying Only)", "30", "30", "20 Mins"],
+          ["Mains: Reasoning Ability", "30", "90", "40 Mins"],
+          ["Mains: General Knowledge & Current Affairs", "30", "60", "20 Mins"],
+          ["Mains: Data Analysis & Interpretation", "30", "90", "40 Mins"],
+          ["Mains: Insurance & Financial Market Awareness", "30", "60", "20 Mins"],
+          ["Mains: Descriptive English (Qualifying)", "2", "25", "30 Mins"]
+        ],
+        total: ["Mains Merit Total", "120", "300", "2 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Insurance & Financial Market Awareness (Mains)",
+        badge: "60 Marks Special",
+        isMains: true,
+        topics: [
+          { name: "History of Insurance in India & LIC Formation (1956)", imp: true },
+          { name: "IRDAI (Insurance Regulatory and Development Authority) Functions", imp: true },
+          { name: "Types of Life & General Insurance (Term, Endowment, ULIP, Annuity)", imp: true },
+          { name: "Insurance Principles (Utmost Good Faith, Indemnity, Subrogation)", imp: true },
+          { name: "Ombudsman, Solvency Margin, Reinsurance, Bancassurance & PMJJBY/PMSBY", imp: true }
+        ]
+      },
+      {
+        subject: "Reasoning, Data Interpretation & GK",
+        badge: "240 Marks",
+        isMains: false,
+        topics: [
+          { name: "High-Level Puzzles, Seating Arrangement, Syllogism & Input-Output", imp: true },
+          { name: "Caselet DI, Tabular/Pie DI, Data Sufficiency & Arithmetic", imp: true },
+          { name: "Last 6 Months Current Affairs, Financial Market & Static GK", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "LIC AAO Cutoff Trend (Prelims /70 & Mains /300)",
+    cutoffHeaders: ["Stage", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["Prelims (Out of 70)", "56 - 61", "53 - 58", "54 - 59", "48 - 53", "44 - 49"],
+      ["Mains (Out of 300)", "215 - 232", "198 - 216", "202 - 220", "180 - 198", "168 - 185"]
+    ],
+    cutoffNote: "*English marks are NOT added to the total in either Prelims or Mains; you only need minimum qualifying marks in English.",
+    more: [{"t": "LIC AAO 2023 Cutoff (as published)", "g": "Verified", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Prelims", "55", "52", "52", "48", "45"], ["Mains", "223", "164", "198", "164", "164"], ["Final (Mains + Interview)", "281", "266", "272", "244", "205"]], "n": "Marks as published for the 2023 cycle."}]
+  },
+  {
+    id: "lic-ado",
+    sector: "bank",
+    icon: "icon-insurance",
+    tag: "Insurance Sales Officer",
+    titleEn: "LIC ADO (Apprentice Development Officer)",
+    titleHi: "LIC ADO (अप्रेंटिस डेवलपमेंट ऑफिसर)",
+    subEn: "Recruitment of LIC Agents, Team Management & Business Development",
+    subHi: "LIC में एजेंट भर्ती और टीम मैनेजमेंट अधिकारी पद",
+    qual: "Bachelor's Degree",
+    merit: "Mains (160 Marks) + Interview (40 Marks)",
+    neg: "No Negative Marking in LIC ADO!",
+    phases: [
+      { title: "Phase 1: Prelims CBT", desc: "70 Merit Marks (Reasoning + Quant) • English Qualifying • NO Negative" },
+      { title: "Phase 2: Mains CBT", desc: "160 Qs • 160 Marks • 2 Hours • NO Negative Marking" },
+      { title: "Phase 3: Interview", desc: "40 Marks Interview + Medical" }
+    ],
+    patterns: [
+      {
+        title: "Mains Pattern (Open Market — No Negative Marking)",
+        timer: "2 Hours Composite",
+        headers: ["Section", "Qs", "Marks", "Negative"],
+        rows: [
+          ["Reasoning Ability & Numerical Ability", "50", "50", "None"],
+          ["General Knowledge, Current Affairs & English", "50", "50", "None"],
+          ["Insurance & Financial Marketing Awareness", "60", "60", "None"]
+        ],
+        total: ["Total Mains", "160", "160", "2 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "Insurance & Financial Marketing Awareness (60 Marks)",
+        badge: "37.5% Weightage",
+        isMains: true,
+        topics: [
+          { name: "Life Insurance Fundamentals, Policy Servicing & Claim Settlement", imp: true },
+          { name: "Marketing Mix (4 Ps), Customer Relationship & Sales Strategies", imp: true },
+          { name: "IRDAI Regulations, LIC Plans & Financial Market Basics", imp: true },
+          { name: "Reasoning, Quant, Current Affairs & Basic English Grammar", imp: false }
+        ]
+      }
+    ],
+    cutoffTitle: "LIC ADO Cutoff Range (Zone/Division-Wise)",
+    cutoffHeaders: ["Stage", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["Prelims (Out of 70)", "52 - 59", "49 - 56", "50 - 57", "44 - 51", "40 - 47"],
+      ["Mains (Out of 160)", "98 - 115", "92 - 108", "94 - 110", "82 - 98", "75 - 90"]
+    ],
+    cutoffNote: "*Because there is NO negative marking, attempting all questions is mandatory.",
+    more: [{"t": "LIC ADO 2023-24: Trend-based Ranges (Not Official)", "g": "Indicative", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["Prelims", "56 - 61", "53 - 57", "53 - 57", "47 - 52", "44 - 49"], ["Mains overall", "108 - 118", "102 - 112", "102 - 112", "90 - 98", "82 - 92"], ["Final", "128 - 138", "122 - 132", "122 - 132", "108 - 118", "100 - 110"]], "n": "These are trend-based estimates, not official figures. Check LIC's official cutoff PDF."}]
+  },
+  {
+    id: "niacl-ao-assistant",
+    sector: "bank",
+    icon: "icon-insurance",
+    tag: "General Insurance",
+    titleEn: "NIACL AO & Assistant (New India Assurance / NICL / UIIC)",
+    titleHi: "NIACL AO और असिस्टेंट (जनरल इंश्योरेंस परीक्षा)",
+    subEn: "Administrative Officer (Scale-I) & Assistant in Public Sector General Insurance Companies",
+    subHi: "सरकारी जनरल इंश्योरेंस कंपनियों (NIACL, NICL, UIIC, OICL) में भर्ती",
+    qual: "Bachelor's Degree",
+    merit: "AO: Mains (200) + Interview | Assistant: Mains (250)",
+    neg: "-0.25 Marks",
+    phases: [
+      { title: "Phase 1: Prelims CBT", desc: "100 Qs • 100 Marks • 60 Mins (Eng 30, Reas 35, Quant 35)" },
+      { title: "Phase 2: Mains CBT", desc: "AO: 200 Obj + 30 Descriptive | Assistant: 250 Marks (No Interview)" },
+      { title: "Phase 3: Interview / Regional Lang.", desc: "Interview for AO; Regional Language Test for Assistant" }
+    ],
+    patterns: [
+      {
+        title: "NIACL AO Mains Pattern (200 Obj + 30 Desc)",
+        timer: "2h 30m + 30m",
+        headers: ["Section", "Qs", "Marks", "Time"],
+        rows: [
+          ["Reasoning Ability", "50", "50", "40 Mins"],
+          ["English Language", "50", "50", "40 Mins"],
+          ["General Awareness (with Insurance Focus)", "50", "50", "30 Mins"],
+          ["Quantitative Aptitude", "50", "50", "40 Mins"],
+          ["Descriptive English (Essay & Letter)", "2", "30", "30 Mins"]
+        ],
+        total: ["Total AO Mains", "202", "230", "3 Hours"]
+      }
+    ],
+    syllabus: [
+      {
+        subject: "General Insurance & Banking/Quant/Reasoning Syllabus",
+        badge: "Prelims & Mains",
+        isMains: false,
+        topics: [
+          { name: "General Insurance (Motor, Health, Marine, Fire, Crop Insurance)", imp: true },
+          { name: "Puzzles, Seating Arrangement, Syllogism, Inequalities, Input-Output", imp: true },
+          { name: "Data Interpretation, Simplification, Number Series, Arithmetic", imp: true },
+          { name: "Reading Comprehension, Cloze Test, Error Spotting, Para Jumbles", imp: true },
+          { name: "Last 6 Months Current Affairs & General Insurance News", imp: true }
+        ]
+      }
+    ],
+    cutoffTitle: "NIACL AO & Assistant Cutoff Range",
+    cutoffHeaders: ["Exam & Stage", "UR", "OBC", "EWS", "SC", "ST"],
+    cutoffRows: [
+      ["NIACL AO Prelims (/100)", "72 - 79", "68 - 75", "69 - 76", "61 - 68", "54 - 62"],
+      ["NIACL Assistant Prelims (/100)", "81 - 89", "79 - 87", "78 - 86", "72 - 80", "65 - 74"]
+    ],
+    cutoffNote: "*NIACL, NICL, UIIC, and OICL follow almost identical exam patterns.",
+    more: [{"t": "NIACL AO (Generalist): Prelims & Mains (as published)", "g": "Verified", "h": ["Stage / Year", "UR", "OBC", "EWS", "SC", "ST"], "r": [["2023 Prelims", "81.75", "77.25", "77.25", "72.75", "65.75"], ["2023 Mains", "103.75", "95.25", "98.50", "86.50", "76.75"], ["2021 Prelims", "73.75", "68.25", "68.75", "64.50", "58.75"], ["2021 Mains", "100.75", "70.75", "74.75", "71.75", "70.75"]], "n": "Final (post-interview) category cutoffs and Assistant figures were not available in a readable source."}]
+  }
+];
+
+
+
+
+/* ---------- Selection process per exam: steps [title, desc, tag] ---------- */
+const TAGS = { q:"Qualifying", m:"Merit", p:"Physical", s:"Skill Test", d:"Documents" };
+const SELECTION = {
+ "ssc-cgl": { steps:[["Tier-1 CBT","Computer-based screening exam. Only qualifying; marks are not added to merit.","q"],["Tier-2 CBT","Paper-I (390 marks) decides merit. Statistics / Finance papers apply only to specific posts.","m"],["Skill Tests","Computer Proficiency Test or Data Entry Speed Test for posts that need it.","s"],["Document Verification","Education, category and age proofs are checked and posts are allotted.","d"]],
+   final:"Final merit = Tier-2 marks. Tier-1 only qualifies you. Posts are allotted by rank, category and your preference order.", key:"Post preference order matters: a higher rank gets the first pick." },
+ "ssc-chsl": { steps:[["Tier-1 CBT","100 questions, 200 marks. Qualifying screening.","q"],["Tier-2 CBT","360 merit marks plus a Computer Knowledge section.","m"],["Typing / Skill Test","35 WPM English / 30 WPM Hindi for LDC/JSA; data entry test for DEO.","s"],["Document Verification","Final proofs check and department allocation.","d"]],
+   final:"Final merit = Tier-2 marks. The typing / skill test is qualifying only and adds no marks.", key:"Practise typing early: failing the skill test cancels the candidature." },
+ "ssc-selpost": { steps:[["Single-Stage CBT","One merit exam in 3 separate papers: 10th, 12th and Graduation level.","m"],["Skill Test","Only for post codes that need typing, steno or a trade test.","s"],["Scrutiny & DV","Online document scrutiny followed by final verification.","d"]],
+   final:"Final merit = CBT marks, post-wise. Skill test applies only where the post requires it.", key:"Vacancies are post-code specific, so cutoffs vary sharply from post to post." },
+ "ssc-mts": { steps:[["CBT Session 1","Maths and Reasoning. Qualifying only.","q"],["CBT Session 2","General Awareness and English. Used for merit.","m"],["PET / PST","Only for Havaldar (CBIC / CBN): 1600 m walk in 15 min (male), 1 km in 20 min (female).","p"],["Document Verification","Final proofs check and allotment.","d"]],
+   final:"Merit follows CBT marks. PET / PST is qualifying for Havaldar. MTS posts have no physical test.", key:"Give All-India preference to improve your chances in lower-cutoff states." },
+ "ssc-cpo": { steps:[["Paper-1 CBT","100 marks (15 min per section). Qualifies you for the physical test.","q"],["PET / PST","Height, chest and running / jump events. Qualifying.","p"],["Paper-2 CBT","320 marks (Reasoning, GK, Quant, English). For those who clear PET / PST.","m"],["Medical & DV","Detailed medical examination and document verification.","d"]],
+   final:"Final merit is based on Paper-2 marks (NCC bonus where applicable). Paper-1, PET / PST and medical are qualifying. Check the official notice for the exact merit rule.", key:"Physical standards are tough, so prepare for them along with the written exam." },
+ "ssc-steno": { steps:[["Single CBT","200 questions, 200 marks. No Maths section.","m"],["Shorthand Skill Test","Dictation and transcription: 100 WPM (Grade C), 80 WPM (Grade D).","s"],["Document Verification","Final proofs check and allocation.","d"]],
+   final:"Final merit = CBT marks. The shorthand skill test is qualifying only.", key:"English carries 50% of the marks, so it is the biggest scoring section." },
+ "ssc-gd": { steps:[["CBT Exam","80 questions, 160 marks. Merit deciding.","m"],["PET / PST","5 km run in 24 min (male), 1.6 km in 8.5 min (female). Qualifying.","p"],["Medical Exam","Detailed medical examination by the force.","d"],["Document Verification","Final proofs check and force allocation.","d"]],
+   final:"Final merit = CBT marks (160). PET / PST and medical are qualifying.", key:"Choose your force preference carefully; allocation is by rank." },
+ "rrb-ntpc-grad": { steps:[["CBT-1","Screening stage. 100 questions in 90 min.","q"],["CBT-2","120 questions in 90 min. Merit deciding.","m"],["Typing Test","Typing skill test for clerk posts (Senior Clerk / Junior Account Assistant).","s"],["Document Verification & Medical","Final proofs check and medical as per post standard.","d"]],
+   final:"Final merit = CBT-2 marks. The typing test is qualifying for clerk posts.", key:"Station Master is no longer in NTPC. It has its own exam (CEN 08/2026)." },
+ "rrb-station-master": { steps:[["Single CBT","100 questions, 100 marks, 120 min, -1/3 negative. Carries 70% of final merit. Minimum qualifying: 40% UR/EWS, 30% OBC/SC, 25% ST.","m"],["CBAT","Candidates shortlisted at 8 times the vacancies (RRB-wise, community-wise). Minimum T-score 42 in every battery, no relaxation. Carries 30% of final merit.","s"],["Document Verification","Candidates are called by combined CBT + CBAT merit against vacancies.","d"],["Medical Examination","A-2 medical standard. Vision certificate must be produced in the prescribed format.","d"]],
+   final:"Final merit = 70% CBT + 30% CBAT. You must qualify in every CBAT battery; a high CBT score cannot offset a weak battery.", key:"There is no General Awareness section. Maths, Data Interpretation and Reasoning decide your rank, and CBAT is a real elimination stage." },
+ "rrb-ntpc-ug": { steps:[["CBT-1","Screening stage. 100 questions in 90 min.","q"],["CBT-2","120 questions in 90 min. Merit deciding.","m"],["Typing Test","30 WPM English / 25 WPM Hindi. Not required for Ticket Clerk.","s"],["Document Verification & Medical","Final proofs and medical check.","d"]],
+   final:"Final merit = CBT-2 marks. The typing test is qualifying for typist clerk posts.", key:"Ticket Clerk skips typing, so its cutoff is usually the highest." },
+ "rrb-groupd": { steps:[["Single CBT","100 questions in 90 min. Merit deciding.","m"],["PET","35 kg carry over 100 m in 2 min and 1000 m run in 4 min 15 s (male). Qualifying.","p"],["Document Verification & Medical","B1 / C1 medical standard.","d"]],
+   final:"Final merit = normalised CBT marks. PET is qualifying only.", key:"Class 9 and 10 NCERT Science is the biggest differentiator." },
+ "rrb-alp": { steps:[["CBT-1","75 questions in 60 min. Qualifying screening.","q"],["CBT-2 Part A","100 questions in 90 min. Merit deciding.","m"],["CBT-2 Part B","75 questions of trade syllabus. 35% needed to qualify.","q"],["CBAT","Aptitude test for ALP.","s"],["Document Verification & Medical","A1 medical standard, including 6/6 vision.","d"]],
+   final:"Merit = 70% CBT-2 Part A + 30% CBAT (ALP). Part B only has to be qualified.", key:"Basic Science & Engineering carries the most marks in Part A." },
+ "ibps-po": { steps:[["Prelims","100 marks with sectional timers and cutoffs. Qualifying.","q"],["Mains","200 objective + 25 descriptive = 225 marks.","m"],["Interview","100 marks. Minimum qualifying marks apply.","m"],["Provisional Allotment","Bank allotment by merit, category and preference.","d"]],
+   final:"Final merit = 80% Mains (225) + 20% Interview (100). Prelims is qualifying only.", key:"Clear every sectional cutoff in Prelims, not just the total." },
+ "sbi-po": { steps:[["Prelims","100 marks with no sectional cutoff. Qualifying.","q"],["Mains","200 objective + 50 descriptive = 250 marks.","m"],["Phase-III","Group Exercise (20) + Interview (30) + psychometric test.","m"],["Final Selection","Merit list by combined score.","d"]],
+   final:"Final merit = 75% Mains (250) + 25% Phase-III (50). Prelims is qualifying only.", key:"With no sectional cutoff, a strong section can offset a weak one." },
+ "bank-clerk": { steps:[["Prelims","100 marks. Qualifying.","q"],["Mains","190 questions, 200 marks. Final merit.","m"],["Local Language Test","Qualifying. Exempt if you studied the language in 10th or 12th.","q"],["Provisional Allotment","State-wise allotment by merit.","d"]],
+   final:"Final merit = Mains marks only (200). There is no interview.", key:"Choose your state carefully: cutoffs differ a lot between states." },
+ "ibps-rrb": { steps:[["Prelims","80 marks, Reasoning + Quant. No English.","q"],["Mains","200 marks with English or Hindi choice.","m"],["Interview","Only for Officer Scale-I. 100 marks.","m"],["Provisional Allotment","Regional rural bank allotment.","d"]],
+   final:"Office Assistant: final merit = Mains only. Officer Scale-I: Mains + Interview (100).", key:"A good fit if you are strong in Hindi, Quant and Reasoning." },
+ "lic-aao": { steps:[["Prelims","Reasoning + Quant (70 marks) for merit. English is qualifying only.","q"],["Mains","300 objective marks + qualifying descriptive paper.","m"],["Interview","60 marks.","m"],["Medical","Pre-recruitment medical examination.","d"]],
+   final:"Final merit = Mains (300) + Interview (60). English marks are never added to the total.", key:"Insurance & Financial Market Awareness is a 60-mark scoring section." },
+ "lic-ado": { steps:[["Prelims","Reasoning + Quant (70 marks). English is qualifying. No negative marking.","q"],["Mains","160 questions, 160 marks. No negative marking.","m"],["Interview","40 marks.","m"],["Medical","Final medical examination.","d"]],
+   final:"Final merit = Mains (160) + Interview (40).", key:"With no negative marking, attempt every question." },
+ "niacl-ao-assistant": { steps:[["Prelims","100 marks: English 30, Reasoning 35, Quant 35. Qualifying.","q"],["Mains","AO: 200 objective + 30 descriptive. Assistant: 250 marks.","m"],["Interview / Language Test","Interview for AO; Regional Language Test for Assistant.","m"],["Final Allotment","Company and region allotment by merit.","d"]],
+   final:"AO: Mains + Interview. Assistant: Mains marks only, with a qualifying Regional Language Test.", key:"NIACL, NICL, UIIC and OICL follow almost the same exam pattern." }
+};
+
+
+/* ---------- Pay, age & eligibility per exam (7th CPC / notification-based, indicative) ---------- */
+const P3 = ["30%","25%","25%","20%","20%"];
+const R4 = ["40%","30%","40%","30%","25%"];
+const RELAX = [["OBC (NCL)","+3 yrs"],["SC / ST","+5 yrs"],["PwBD (UR)","+10 yrs"],["PwBD (OBC / SC-ST)","+13 / +15 yrs"],["Ex-Servicemen","Service + 3 yrs"]];
+const RELAX_BANK = [["OBC (NCL)","+3 yrs"],["SC / ST","+5 yrs"],["PwBD","+10 yrs"],["Ex-Servicemen","Up to 5 yrs"]];
+const PERK_CENTRAL = "Plus Dearness Allowance (DA), House Rent Allowance (HRA by city class), Transport Allowance, NPS/UPS pension benefits, medical (CGHS) & leave travel concession.";
+const PERK_BANK = "Plus DA, HRA/lease rent, City Compensatory Allowance, medical aid, LFC, and bank staff perks (cheap loans, performance pay). Gross is usually much higher than basic.";
+const INFO = {
+ "ssc-cgl": { short:"Level 4–8 · ₹25,500–1,42,400", ageShort:"18–32 yrs (post-wise)",
+   pay:[["Assistant Section Officer / Inspector / Assistant Enforcement Officer","7","₹44,900 – 1,42,400"],["Sub-Inspector (CBI), JSO, Statistical Investigator Gr. II","6","₹35,400 – 1,12,400"],["Senior Secretariat Assistant / UDC / Auditor / Accountant / Tax Assistant","4","₹25,500 – 81,100"],["Assistant Audit / Accounts Officer (AAO)","8","₹47,600 – 1,51,100"]],
+   perk:PERK_CENTRAL, age:["18 – 27","Varies by post: 18–27, 20–30, 18–30 or 18–32 years"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["Tier-1 (overall)",...P3],["Tier-2 Section-I (of 180)","54","45","45","36","36"],["Tier-2 Section-II (of 210)","63","52.5","52.5","42","42"]], n:"Tier-2 sectional minimums must be cleared along with the overall merit. Computer Proficiency / DEST is qualifying." },
+   extra:[["Application fee","₹100 (women, SC/ST, PwBD, Ex-SM exempt)"],["Attempts","No limit, within age"],["Skill test","DEST: 2000 key depressions in 15 min (posts that need it)"],["Career growth","ASO → Section Officer → Under Secretary / Deputy Secretary"]] },
+ "ssc-chsl": { short:"Level 2–4 · ₹19,900–81,100", ageShort:"18–27 yrs",
+   pay:[["Lower Division Clerk / Junior Secretariat Assistant","2","₹19,900 – 63,200"],["Postal / Sorting Assistant, Data Entry Operator","4","₹25,500 – 81,100"]],
+   perk:PERK_CENTRAL, age:["18 – 27","Cut-off date as in the notification"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["Tier-1 (overall)",...P3],["Tier-2 Computer Knowledge (of 45)","13.5","11.25","11.25","9","9"]], n:"Typing test is qualifying only: 35 WPM English / 30 WPM Hindi (LDC/JSA)." },
+   extra:[["Application fee","₹100 (women, SC/ST, PwBD, Ex-SM exempt)"],["Attempts","No limit, within age"],["Typing speed","35 WPM English / 30 WPM Hindi"],["Career growth","LDC → UDC → Assistant → Section Officer (via promotion / LDCE)"]] },
+ "ssc-selpost": { short:"Level 1–7 (post-wise)", ageShort:"18–30 yrs (post-wise)",
+   pay:[["Matriculation-level posts","1–2","₹18,000 – 63,200"],["Higher Secondary-level posts","2–4","₹19,900 – 81,100"],["Graduation-level posts","4–7","₹25,500 – 1,42,400"]],
+   perk:PERK_CENTRAL, age:["18 – 30","Typically 18–25 (Matric) to 18–30 (Graduate); check post code"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["Single CBT (overall)",...P3]], n:"Post-specific skill / typing tests are qualifying only." },
+   extra:[["Application fee","₹100 (women, SC/ST, PwBD, Ex-SM exempt)"],["Attempts","No limit, within age"],["Level of paper","Separate papers for 10th, 12th and Graduation"],["Posting","Ministries and offices across India, post-code wise"]] },
+ "ssc-mts": { short:"Level 1 · ₹18,000–56,900", ageShort:"18–25 yrs (MTS)",
+   pay:[["Multi-Tasking Staff (MTS)","1","₹18,000 – 56,900"],["Havaldar (CBIC / CBN)","1","₹18,000 – 56,900"]],
+   perk:PERK_CENTRAL, age:["18 – 25","MTS: 18–25 years (some posts 18–27); Havaldar: 18–27 years"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["Minimum qualifying (each session)",...P3]], n:"Session 1 is qualifying; Session 2 decides merit." },
+   extra:[["Application fee","₹100 (women, SC/ST, PwBD, Ex-SM exempt)"],["Attempts","No limit, within age"],["Havaldar physical","1600 m walk in 15 min (male), 1 km in 20 min (female)"],["Career growth","MTS → LDC → UDC via departmental promotion"]] },
+ "ssc-cpo": { short:"Level 6 · ₹35,400–1,12,400", ageShort:"20–25 yrs",
+   pay:[["Sub-Inspector (Delhi Police & CAPF)","6","₹35,400 – 1,12,400"],["Assistant Sub-Inspector (CISF)","5","₹29,200 – 92,300"]],
+   perk:PERK_CENTRAL + " Risk / ration allowances apply in forces.", age:["20 – 25","Cut-off date as in the notification"], relax:[["OBC (NCL)","+3 yrs"],["SC / ST","+5 yrs"],["Ex-Servicemen","Service + 3 yrs"],["Departmental (Delhi Police)","Up to 5 yrs"]],
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["Paper-1 (screening)",...P3],["Paper-2 (merit)",...P3]], n:"PET / PST and medical are qualifying; you must pass each stage to reach the next." },
+   extra:[["Height (male)","170 cm (UR / OBC / EWS); lower for ST and hill regions"],["Height (female)","157 cm (UR / OBC / EWS)"],["Chest (male)","80 cm, with 5 cm expansion"],["Application fee","₹100 (women, SC/ST, Ex-SM exempt)"]] },
+ "ssc-steno": { short:"Level 4–7 · ₹25,500–1,42,400", ageShort:"18–30 yrs (Gr. C), 18–27 yrs (Gr. D)",
+   pay:[["Stenographer Grade 'C'","7","₹44,900 – 1,42,400"],["Stenographer Grade 'D'","4","₹25,500 – 81,100"]],
+   perk:PERK_CENTRAL, age:["18 – 30 / 18 – 27","Grade C: 18–30 yrs. Grade D: 18–27 yrs"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["CBT (overall)",...P3]], n:"Shorthand test is qualifying: 100 WPM (Grade C) / 80 WPM (Grade D)." },
+   extra:[["Application fee","₹100 (women, SC/ST, PwBD, Ex-SM exempt)"],["Attempts","No limit, within age"],["Education","12th pass (Grade C & D)"],["Career growth","Stenographer → PA → PS → Private Secretary"]] },
+ "ssc-gd": { short:"Level 3 · ₹21,700–69,100", ageShort:"18–23 yrs",
+   pay:[["Constable (GD) in CAPFs, SSF, Rifleman (GD) Assam Rifles, NIA","3","₹21,700 – 69,100"]],
+   perk:PERK_CENTRAL + " Plus risk, ration and special duty allowances.", age:["18 – 23","Cut-off date as in the notification"], relax:[["OBC (NCL)","+3 yrs"],["SC / ST","+5 yrs"],["Ex-Servicemen","Service + 3 yrs"]],
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["CBT (overall)",...P3]], n:"PET / PST and medical are qualifying; final merit is CBT marks." },
+   extra:[["Height (male)","170 cm (UR / OBC / EWS); relaxation for ST / hills"],["Height (female)","157 cm (UR / OBC / EWS)"],["Chest (male)","80 cm, with 5 cm expansion"],["Application fee","₹100 (women, SC/ST, Ex-SM exempt)"]] },
+ "rrb-station-master": { short:"Level 6 · ₹35,400 basic", ageShort:"20–33 yrs",
+   pay:[["Station Master","6","₹35,400 basic (7th CPC)"]],
+   perk:"Plus DA, HRA, Transport Allowance, night-duty & running allowances, free railway passes (PTO) and railway medical facilities.", age:["20 – 33","Relaxation for reserved categories"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["CBT (out of 100)",...R4],["CBAT T-score (each battery)","42","42","42","42","42"]], n:"No relaxation in the CBAT T-score of 42." },
+   extra:[["Vacancies","1,265 (CEN 08/2026)"],["Medical","A-2 standard"],["Application fee","₹500 (₹400 refunded after CBT); ₹250 for SC/ST/women/Ex-SM/PwBD"],["Career growth","Station Master → Chief Station Master → Station Superintendent"]] },
+ "rrb-ntpc-grad": { short:"Level 5–6 · ₹29,200–35,400", ageShort:"18–33 yrs",
+   pay:[["Chief Commercial cum Ticket Supervisor","6","₹35,400 basic"],["Goods Train Manager","5","₹29,200 basic"],["Senior Clerk cum Typist / Junior Account Assistant cum Typist","5","₹29,200 basic"]],
+   perk:"Plus DA, HRA, Transport Allowance, free railway passes (PTO) and railway medical facilities.", age:["18 – 33","Cut-off date as in the notification"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["CBT-1 & CBT-2",...R4]], n:"Typing test is qualifying for clerk posts." },
+   extra:[["Application fee","₹500 (₹400 refunded after CBT-1); ₹250 for SC/ST/women/Ex-SM/PwBD"],["Attempts","No limit, within age"],["Typing","Required for Clerk-cum-Typist posts"],["Career growth","Departmental promotion to Group B / Senior posts"]] },
+ "rrb-ntpc-ug": { short:"Level 2–3 · ₹19,900–21,700", ageShort:"18–30 yrs",
+   pay:[["Commercial cum Ticket Clerk","3","₹21,700 basic"],["Junior Clerk cum Typist, Accounts Clerk cum Typist, Trains Clerk","2","₹19,900 basic"]],
+   perk:"Plus DA, HRA, Transport Allowance, free railway passes (PTO) and railway medical facilities.", age:["18 – 30","Cut-off date as in the notification"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["CBT-1 & CBT-2",...R4]], n:"Typing: 30 WPM English / 25 WPM Hindi (not required for Ticket Clerk)." },
+   extra:[["Application fee","₹500 (₹400 refunded after CBT-1); ₹250 for SC/ST/women/Ex-SM/PwBD"],["Attempts","No limit, within age"],["Education","12th pass (10+2)"],["Career growth","Clerk → Senior Clerk → Office Superintendent"]] },
+ "rrb-groupd": { short:"Level 1 · ₹18,000 basic", ageShort:"18–33 yrs",
+   pay:[["Track Maintainer, Helper / Assistant, Pointsman (Level-1)","1","₹18,000 basic (7th CPC)"]],
+   perk:"Plus DA, HRA, Transport Allowance, free railway passes (PTO), railway quarters and medical facilities.", age:["18 – 33","Cut-off date as in the notification"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["CBT (out of 100)",...R4]], n:"PET is qualifying only." },
+   extra:[["Application fee","₹500 (₹400 refunded after CBT); ₹250 for SC/ST/women/Ex-SM/PwBD"],["PET (male)","Carry 35 kg over 100 m in 2 min; run 1000 m in 4 min 15 s"],["Medical","B1 / C1 standard"],["Career growth","Promotion via LDCE and seniority"]] },
+ "rrb-alp": { short:"Level 2–5 · ₹19,900–29,200", ageShort:"18–30 yrs (ALP)",
+   pay:[["Assistant Loco Pilot (ALP)","2","₹19,900 basic"],["Technician Grade-III","2","₹19,900 basic"],["Technician Grade-I (Signal)","5","₹29,200 basic"]],
+   perk:"Plus DA, HRA, Transport Allowance, running allowance for loco crew, free railway passes (PTO) and railway medical facilities.", age:["18 – 30","ALP / Tech Gr. III: 18–30 yrs. Tech Gr. I: 18–33 yrs"], relax:RELAX,
+   min:{ h:["Stage","UR","OBC","EWS","SC","ST"], rows:[["CBT-2 Part A",...R4],["CBT-2 Part B (trade)","35%","35%","35%","35%","35%"],["CBAT T-score (each battery)","42","42","42","42","42"]], n:"Final merit = 70% CBT-2 Part A + 30% CBAT (ALP)." },
+   extra:[["Application fee","₹500 (₹400 refunded after CBT-1); ₹250 for SC/ST/women/Ex-SM/PwBD"],["Medical","A-1 standard, 6/6 vision (ALP)"],["Education","10th + ITI / Diploma / B.Tech"],["Career growth","ALP → Loco Pilot (Goods) → Loco Pilot (Passenger / Mail)"]] },
+ "ibps-po": { short:"Scale-I · ₹48,480 basic (approx.)", ageShort:"20–30 yrs",
+   pay:[["Probationary Officer / Management Trainee (Scale-I)","Scale I","≈ ₹48,480 – 85,920 basic"]],
+   perk:PERK_BANK, age:["20 – 30","Cut-off date as in the notification"], relax:RELAX_BANK,
+   minPts:[["Prelims","Sectional cut-offs plus overall cut-off, set by IBPS every year"],["Mains","Sectional + overall cut-off as per notification"],["Interview","Minimum qualifying marks apply (higher for General than reserved categories)"],["Descriptive","Marked only if Mains objective is cleared"]],
+   extra:[["Application fee","₹850 (₹175 for SC/ST/PwBD)"],["Attempts","No cap, within age (as per notification)"],["Education","Bachelor's degree in any discipline"],["Career growth","Scale I → II → III → AGM / DGM → General Manager"]] },
+ "sbi-po": { short:"Scale-I · ₹48,480 basic (approx.)", ageShort:"21–30 yrs",
+   pay:[["Probationary Officer (Scale-I)","Scale I","≈ ₹48,480 – 85,920 basic"]],
+   perk:PERK_BANK, age:["21 – 30","Cut-off date as in the notification"], relax:RELAX_BANK,
+   minPts:[["Prelims","No sectional cut-off. Overall cut-off set by SBI"],["Mains","Overall cut-off; the descriptive test is checked only if Mains is cleared"],["Phase-III","Group Exercise + Interview have qualifying marks decided by SBI each year"],["Final merit","75% Mains (250) + 25% Phase-III (50)"]],
+   extra:[["Application fee","₹750 (nil for SC/ST/PwBD)"],["Attempts","Limited attempts as per notification (check category-wise)"],["Education","Bachelor's degree in any discipline"],["Career growth","PO → Deputy Manager → Manager → AGM → DGM → CGM"]] },
+ "bank-clerk": { short:"≈ ₹24,050–26,730 basic (approx.)", ageShort:"20–28 yrs",
+   pay:[["IBPS Clerk (Customer Service Associate)","Clerical","≈ ₹24,050 – 64,480"],["SBI Junior Associate","Clerical","≈ ₹26,730 basic start"]],
+   perk:PERK_BANK, age:["20 – 28","Cut-off date as in the notification"], relax:RELAX_BANK,
+   minPts:[["Prelims","IBPS Clerk: sectional + overall cut-off. SBI Clerk: overall cut-off"],["Mains","Overall cut-off, state-wise and category-wise"],["Local language","Test is qualifying; exempt if 10th/12th was studied in that language"],["Final merit","Mains marks only (no interview)"]],
+   extra:[["Application fee","₹850 (₹175 for SC/ST/PwBD) for IBPS; ₹750 for SBI"],["Attempts","No limit, within age"],["Education","Bachelor's degree + local language"],["Career growth","Clerk → Officer (Scale I) via promotion tests"]] },
+ "ibps-rrb": { short:"Officer Scale-I / Office Asst. (approx.)", ageShort:"18–30 yrs (Scale-I), 18–28 yrs (OA)",
+   pay:[["Officer Scale-I (Assistant Manager)","Scale I","≈ ₹36,000 – 63,840 basic"],["Office Assistant (Multipurpose)","Clerical","≈ ₹19,000+ basic (varies by bank)"]],
+   perk:"Plus DA, HRA, medical aid and bank staff perks. Exact scale depends on the RRB; check the notification.", age:["18 – 30 / 18 – 28","Officer Scale-I: 18–30 yrs. Office Assistant: 18–28 yrs"], relax:RELAX_BANK,
+   minPts:[["Prelims","Overall cut-off set by IBPS every year, state-wise"],["Mains","Overall cut-off set state-wise"],["Interview","Officer Scale-I only: minimum qualifying marks as per notification"],["Local language","Required for the state you choose"]],
+   extra:[["Application fee","₹850 (₹175 for SC/ST/PwBD)"],["Attempts","No limit, within age"],["Education","Bachelor's degree (Hindi/regional language knowledge helps)"],["Posting","Regional Rural Banks (village / semi-urban)"]] },
+ "lic-aao": { short:"Class-I · ≈ ₹53,600 basic (approx.)", ageShort:"21–30 yrs",
+   pay:[["Assistant Administrative Officer (Generalist)","Class-I","≈ ₹53,600 basic start"]],
+   perk:"Plus DA, HRA, CCA, medical, LTC and LIC staff perks. Gross is usually well above basic.", age:["21 – 30","Cut-off date as in the notification"], relax:RELAX_BANK,
+   minPts:[["Prelims","Reasoning + Quant: sectional and overall cut-off. English: qualifying only"],["Mains","300 marks plus qualifying descriptive; English qualifying only"],["Interview","60 marks, minimum qualifying as per notification"],["Final merit","Mains (300) + Interview (60)"]],
+   extra:[["Application fee","≈ ₹700 (≈ ₹85 for SC/ST/PwBD)"],["Education","Bachelor's degree (specialist posts: CA / Law / Actuarial / IT)"],["Negative marking","None for Generalist"],["Career growth","AAO → Administrative Officer → Manager → Senior Divisional Manager"]] },
+ "lic-ado": { short:"Starting ≈ ₹51,500 + incentives", ageShort:"21–30 yrs",
+   pay:[["Apprentice Development Officer","Class-I","≈ ₹51,500 start + commission (varies)"]],
+   perk:"Plus DA, HRA, CCA and agent-business commission. Earning depends on selling and agent-management targets.", age:["21 – 30","Cut-off date as in the notification"], relax:RELAX_BANK,
+   minPts:[["Prelims","Reasoning + Quant: cut-off. English: qualifying only"],["Mains","160 marks, overall cut-off. No negative marking"],["Interview","40 marks, minimum qualifying as per notification"],["Final merit","Mains (160) + Interview (40)"]],
+   extra:[["Application fee","≈ ₹750 (≈ ₹100 for SC/ST/PwBD)"],["Education","Bachelor's degree"],["Job role","Recruit & manage LIC agents, business development"],["Career growth","ADO → Development Officer → Branch Manager"]] },
+ "niacl-ao-assistant": { short:"AO Scale-I ≈ ₹50,925 basic (approx.)", ageShort:"21–30 yrs (AO), 18–30 yrs (Asst.)",
+   pay:[["Administrative Officer (Scale-I)","Scale I","≈ ₹50,925 – 96,765 basic"],["Assistant","Clerical","≈ ₹22,405+ basic start"]],
+   perk:"Plus DA, HRA, CCA, medical and company staff perks.", age:["21 – 30 / 18 – 30","AO: 21–30 yrs. Assistant: 18–30 yrs (check each company's notice)"], relax:RELAX_BANK,
+   minPts:[["Prelims","Sectional + overall cut-off as per notification"],["Mains","Overall cut-off; descriptive checked after qualifying"],["Interview (AO)","Minimum qualifying marks as per notification"],["Regional language (Asst.)","Qualifying test in the local language"]],
+   extra:[["Application fee","≈ ₹850 (≈ ₹100 for SC/ST/PwBD)"],["Education","Bachelor's degree"],["Companies","NIACL, NICL, UIIC, OICL"],["Career growth","AO → Manager → Senior Manager → Chief Manager"]] }
+};
+function getInfo(e) { return INFO[e.id] || null; }
+
+const SECTORS = {
+  ssc: {
+    icon: "icon-ssc",
+    nameEn: "SSC Exams", nameHi: "एसएससी परीक्षाएं",
+    fullEn: "Staff Selection Commission (SSC)", fullHi: "कर्मचारी चयन आयोग (SSC)",
+    subEn: "CGL, CHSL, Selection Post, MTS, CPO, Steno, GD",
+    subHi: "CGL, CHSL, सिलेक्शन पोस्ट, MTS, CPO, स्टेनो, GD",
+    descEn: "Choose an exam to open its full syllabus, pattern & cutoffs",
+    descHi: "पूरा सिलेबस, पैटर्न और कट-ऑफ देखने के लिए परीक्षा चुनें"
+  },
+  railway: {
+    icon: "icon-railway",
+    nameEn: "Railway (RRB)", nameHi: "रेलवे भर्ती बोर्ड (RRB)",
+    fullEn: "Railway Recruitment Board (RRB)", fullHi: "रेलवे भर्ती बोर्ड (RRB)",
+    subEn: "Station Master, NTPC (Graduate & 12th), Group D, ALP & Technician",
+    subHi: "स्टेशन मास्टर, NTPC (ग्रेजुएट व 12वीं), ग्रुप D, ALP",
+    descEn: "Choose an exam to open its full syllabus, pattern & cutoffs",
+    descHi: "पूरा सिलेबस, पैटर्न और कट-ऑफ देखने के लिए परीक्षा चुनें"
+  },
+  bank: {
+    icon: "icon-bank",
+    nameEn: "Banking & Insurance", nameHi: "बैंकिंग और बीमा",
+    fullEn: "Banking & Insurance (IBPS • SBI • LIC • NIACL)", fullHi: "बैंकिंग एवं बीमा (IBPS • SBI • LIC • NIACL)",
+    subEn: "IBPS/SBI PO & Clerk, RRB, LIC AAO/ADO, NIACL",
+    subHi: "IBPS/SBI PO व क्लर्क, RRB, LIC AAO/ADO, NIACL",
+    descEn: "Choose an exam to open its full syllabus, pattern & cutoffs",
+    descHi: "पूरा सिलेबस, पैटर्न और कट-ऑफ देखने के लिए परीक्षा चुनें"
+  }
+};
+const SECTOR_ORDER = ["ssc", "railway", "bank"];
+const examsOf = s => EXAM_DATA.filter(e => e.sector === s);
+
+/* ---------- PAGE 1: Home ---------- */
+function renderHome() {
+  document.getElementById("home-grid").innerHTML = SECTOR_ORDER.map(k => {
+    const s = SECTORS[k];
+    return `
+    <div class="sector-tile tile-${k}" tabindex="0" onclick="go('${k}')">
+      <div class="tile-emblem"><svg width="42" height="42"><use href="#${s.icon}"/></svg></div>
+      <div class="tile-body">
+        <h2><span class="en">${s.nameEn}</span><span class="hi">${s.nameHi}</span></h2>
+        <p><span class="en">${s.subEn}</span><span class="hi">${s.subHi}</span></p>
+      </div>
+      <span class="tile-count">${examsOf(k).length} <span class="en">Exams</span><span class="hi">परीक्षाएं</span></span>
+    </div>`;
+  }).join("");
+}
+
+/* ---------- PAGE 2: Exam list of a sector ---------- */
+function renderSector(k) {
+  const s = SECTORS[k];
+  const rows = examsOf(k).map(e => `
+    <div class="exam-row" tabindex="0" role="button" onclick="go('${k}','${e.id}')">
+      <div class="row-logo"><svg width="38" height="38"><use href="#${e.icon}"/></svg></div>
+      <div class="row-main">
+        <h3><span class="en">${e.titleEn}</span><span class="hi">${e.titleHi}</span></h3>
+        <p><span class="en">${e.subEn}</span><span class="hi">${e.subHi}</span></p>
+        <div class="row-tags">
+          <span class="row-tag main">${e.tag}</span>
+          ${getInfo(e) ? `<span class="row-tag pay">💰 ${getInfo(e).short}</span><span class="row-tag age">🎂 ${getInfo(e).ageShort}</span>` : ""}
+          ${e.qual.trim().toLowerCase() === e.tag.trim().toLowerCase() ? "" : `<span class="row-tag">🎓 ${e.qual}</span>`}
+        </div>
+      </div>
+      <span class="row-arrow">›</span>
+    </div>`).join("");
+
+  document.getElementById("page-sector").innerHTML = `
+    <button class="back-btn" onclick="go()">← <span class="en">All Sectors</span><span class="hi">सभी सेक्टर</span></button>
+    <div class="banner">
+      <div class="banner-row">
+        <div class="banner-logo"><svg width="58" height="58"><use href="#${s.icon}"/></svg></div>
+        <div>
+          <h1><span class="en">${s.fullEn}</span><span class="hi">${s.fullHi}</span></h1>
+          <p><span class="en">${s.descEn}</span><span class="hi">${s.descHi}</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="exam-list">${rows}</div>`;
+}
+
+/* ---------- PAGE 3: Full exam page ---------- */
+function renderExam(e) {
+  const s = SECTORS[e.sector];
+
+  const steps = e.phases.map(p => `
+    <div class="step"><strong>${p.title}</strong><span>${p.desc}</span></div>`).join("");
+
+  const patterns = e.patterns.map(p => `
+    <div class="tcard">
+      <div class="tcard-head"><h3>${p.title}</h3><span class="timer">${p.timer}</span></div>
+      <table>
+        <thead><tr>${p.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>
+          ${p.rows.map(r => `<tr>${r.map((c, i) => cell(c, i === 0 ? 1 : i)).join("")}</tr>`).join("")}
+          <tr class="row-total">${p.total.map((c, i) => cell(c, i === 0 ? 1 : i)).join("")}</tr>
+        </tbody>
+      </table>
+    </div>`).join("");
+
+  const syllabus = e.syllabus.map(sub => `
+    <div class="subj">
+      <div class="subj-top"><h3>${sub.subject}</h3><span class="badge ${sub.isMains ? 'mains' : ''}">${sub.badge}</span></div>
+      <div class="chips">
+        ${sub.topics.map(t => `<span class="chip ${t.imp ? 'imp' : ''}">${t.imp ? '<b style="color:var(--rep-star)">★</b> ' : ''}${t.name}</span>`).join("")}
+      </div>
+    </div>`).join("");
+
+  const cutoff = `
+    <div class="tcard">
+      <table>
+        <thead><tr>${e.cutoffHeaders.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${e.cutoffRows.map(r => `<tr>${r.map((c, i) => cell(c, i)).join("")}</tr>`).join("")}</tbody>
+      </table>
+      <p class="note">${e.cutoffNote}</p><p class="note">⚠️ Cutoffs are approximate &amp; indicative — verify exact figures on the official notification / result PDF.</p>
+    </div>
+    ${(e.more || []).map(m => `
+    <div class="tcard" style="margin-top:1rem">
+      <div class="tcard-head"><h3>${m.t}</h3><span class="timer">${m.g}</span></div>
+      <table>
+        <thead><tr>${m.h.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${m.r.map(r => `<tr>${r.map((c, i) => cell(c, i)).join("")}</tr>`).join("")}</tbody>
+      </table>
+      ${m.n ? `<p class="note">${m.n}</p>` : ""}
+    </div>`).join("")}`;
+
+  document.getElementById("page-exam").innerHTML = `
+    <button class="back-btn" onclick="go('${e.sector}')">← <span class="en">Back to ${s.nameEn}</span><span class="hi">${s.nameHi} पर वापस</span></button>
+    <div class="banner">
+      <div class="banner-row">
+        <div class="banner-logo"><svg width="58" height="58"><use href="#${e.icon}"/></svg></div>
+        <div>
+          <h1><span class="en">${e.titleEn}</span><span class="hi">${e.titleHi}</span></h1>
+          <p><span class="en">${e.subEn}</span><span class="hi">${e.subHi}</span></p>
+        </div>
+      </div>
+      ${getInfo(e) ? `<div class="banner-pills">
+        <span class="bpill gold">💰 <span class="en">Pay</span><span class="hi">वेतन</span>: <b>${getInfo(e).short}</b></span>
+        <span class="bpill">🎂 <span class="en">Age</span><span class="hi">आयु</span>: <b>${getInfo(e).ageShort}</b></span>
+        <span class="bpill">🎓 <b>${e.qual}</b></span>
+      </div>` : ""}
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat"><small><span class="en">Qualification</span><span class="hi">योग्यता</span></small><div>${e.qual}</div></div>
+      <div class="stat"><small><span class="en">Final Merit</span><span class="hi">अंतिम मेरिट</span></small><div>${e.merit}</div></div>
+      <div class="stat"><small><span class="en">Negative Marking</span><span class="hi">नेगेटिव मार्किंग</span></small><div>${e.neg}</div></div>
+    </div>
+
+    <div class="jump">
+      <a tabindex="0" role="button" onclick="jumpTo('sec-eligibility')"><span class="en">Pay & Age</span><span class="hi">वेतन व आयु</span></a>
+      <a tabindex="0" role="button" onclick="jumpTo('sec-stages')"><span class="en">Stages</span><span class="hi">चरण</span></a>
+      <a tabindex="0" role="button" onclick="jumpTo('sec-selection')"><span class="en">Selection</span><span class="hi">चयन</span></a>
+      <a tabindex="0" role="button" onclick="jumpTo('sec-pattern')"><span class="en">Exam Pattern</span><span class="hi">पैटर्न</span></a>
+      <a tabindex="0" role="button" onclick="jumpTo('sec-syllabus')"><span class="en">Syllabus</span><span class="hi">सिलेबस</span></a>
+      <a tabindex="0" role="button" onclick="jumpTo('sec-cutoff')"><span class="en">Cutoffs</span><span class="hi">कट-ऑफ</span></a>
+    </div>
+
+    ${eligBlock(e)}
+
+    <div class="block" id="sec-stages">
+      <div class="block-head"><h2><span class="num">2</span><span class="en">Selection Phases & Exam Stages</span><span class="hi">चयन प्रक्रिया और परीक्षा चरण</span></h2></div>
+      ${overviewBlock(e)}
+      <div class="timeline">${steps}</div>
+    </div>
+
+    ${selectionBlock(e)}
+
+    <div class="block" id="sec-pattern">
+      <div class="block-head"><h2><span class="num">4</span><span class="en">Exam Pattern, Marks & Timing</span><span class="hi">परीक्षा पैटर्न, अंक और समय</span></h2></div>
+      <div class="pattern-grid">${patterns}</div>
+    </div>
+
+    <div class="block" id="sec-syllabus">
+      <div class="block-head">
+        <h2><span class="num">5</span><span class="en">Complete Chapter-Wise Syllabus</span><span class="hi">संपूर्ण अध्याय-वार सिलेबस</span></h2>
+        <span class="legend"><i class="sw"></i><span class="en">★ Most repeated in exams</span><span class="hi">★ परीक्षा में सबसे ज़्यादा पूछे जाने वाले</span></span>
+      </div>
+      <div class="syl-grid">${syllabus}</div>
+    </div>
+
+    <div class="block" id="sec-cutoff">
+      <div class="block-head"><h2><span class="num">6</span>${e.cutoffTitle}</h2></div>
+      ${cutoff}
+    </div>`;
+}
+
+function eligBlock(e) {
+  const d = getInfo(e);
+  if (!d) return "";
+  const pay = d.pay.map(p => `
+    <div class="pay-card">
+      <div class="pay-lvl"><span>${/^\d/.test(p[1]) ? "LEVEL" : ""}</span><b>${p[1]}</b></div>
+      <div class="pay-main"><b>${p[0]}</b><span class="amt">${p[2]}</span></div>
+    </div>`).join("");
+  const relax = (d.relax || RELAX).map(r => `<span class="rchip"><b>${r[0]}</b><i>${r[1]}</i></span>`).join("");
+  const minTable = d.min ? `
+    <div class="tcard elig-tcard">
+      <table>
+        <thead><tr>${d.min.h.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+        <tbody>${d.min.rows.map(r => `<tr>${r.map((c, i) => cell(c, i)).join("")}</tr>`).join("")}</tbody>
+      </table>
+      ${d.min.n ? `<p class="min-note">${d.min.n}</p>` : ""}
+    </div>` : `<div class="pts-grid">${d.minPts.map(p => `<div class="pts"><small>${p[0]}</small><div>${p[1]}</div></div>`).join("")}</div>`;
+  const extra = d.extra.map(x => `<div class="info"><small>${x[0]}</small><div>${x[1]}</div></div>`).join("");
+  return `
+    <div class="block" id="sec-eligibility">
+      <div class="block-head"><h2><span class="num">1</span><span class="en">Pay, Age & Eligibility</span><span class="hi">वेतन, आयु और पात्रता</span></h2></div>
+      <div class="sub-h">💰 <span class="en">Pay / Salary (7th CPC Pay Level)</span><span class="hi">वेतन (7वां वेतन आयोग)</span></div>
+      <div class="pay-grid">${pay}</div>
+      <p class="perk-line">➕ ${d.perk}</p>
+      <div class="sub-h">🎂 <span class="en">Age Limit & Relaxation</span><span class="hi">आयु सीमा और छूट</span></div>
+      <div class="age-wrap">
+        <div class="age-card"><small><span class="en">Age Range</span><span class="hi">आयु सीमा</span></small><div class="big">${d.age[0]}</div><span>${d.age[1]}</span></div>
+        <div class="rchips">${relax}</div>
+      </div>
+      <div class="sub-h">✅ <span class="en">Minimum Mandatory (Qualifying) Marks</span><span class="hi">न्यूनतम अनिवार्य अंक</span></div>
+      ${minTable}
+      <div class="sub-h">📌 <span class="en">More Key Facts</span><span class="hi">अन्य मुख्य जानकारी</span></div>
+      <div class="info-grid fact">${extra}</div>
+      <p class="note">⚠️ Pay levels, age limits, fees and qualifying marks are indicative (7th CPC / past notifications). Always confirm on the latest official notification.</p>
+    </div>`;
+}
+
+function cell(c, i) {
+  const t = String(c).replace(/(\d) - (\d)/g, "$1\u2013$2");
+  const txt = /[A-Za-z]{5,}/.test(t) && i > 0;
+  return `<td${txt ? ' class="txt"' : ""}>${i === 0 ? `<strong>${t}</strong>` : t}</td>`;
+}
+
+function overviewBlock(e) {
+  if (!e.overview) return "";
+  return `<div class="info-grid">${e.overview.map(o => `<div class="info"><small>${o[0]}</small><div>${o[1]}</div></div>`).join("")}</div>`;
+}
+
+function selectionBlock(e) {
+  const d = SELECTION[e.id];
+  if (!d) return "";
+  const cards = d.steps.map((st, i) => `
+    <div class="fstep" data-t="${st[2]}">
+      <div class="fstep-top"><span class="fnum">${i + 1}</span><span class="ftag">${TAGS[st[2]]}</span></div>
+      <h4>${st[0]}</h4>
+      <p>${st[1]}</p>
+    </div>`).join("");
+  return `
+    <div class="block" id="sec-selection">
+      <div class="block-head"><h2><span class="num">3</span><span class="en">Selection Process & Final Merit</span><span class="hi">चयन प्रक्रिया और अंतिम मेरिट</span></h2></div>
+      <div class="flow">${cards}</div>
+      <div class="final-box"><b>🏆 <span class="en">Final Selection</span><span class="hi">अंतिम चयन</span></b><p>${d.final}</p></div>
+      <div class="key-box">💡 ${d.key}</div>
+    </div>`;
+}
+
+function jumpTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- Routing: #/  →  #/ssc  →  #/ssc/ssc-cgl ---------- */
+function go(sector, examId) {
+  location.hash = !sector ? "#/" : examId ? `#/${sector}/${examId}` : `#/${sector}`;
+}
+
+function show(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+  window.scrollTo({ top: 0 });
+}
+
+function route() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const [sector, examId] = parts;
+
+  if (sector && SECTORS[sector]) {
+    document.body.dataset.sector = sector;
+    const exam = examId ? EXAM_DATA.find(x => x.id === examId && x.sector === sector) : null;
+    if (exam) { renderExam(exam); show("page-exam"); return; }
+    renderSector(sector); show("page-sector"); return;
+  }
+  show("page-home");
+}
+
+/* ---------- Language & theme ---------- */
+function setLanguage(lang) {
+  document.body.classList.remove("lang-en", "lang-hi");
+  document.body.classList.add("lang-" + lang);
+  document.getElementById("btn-en").classList.toggle("active", lang === "en");
+  document.getElementById("btn-hi").classList.toggle("active", lang === "hi");
+  try { localStorage.setItem("exam-lang", lang); } catch (e) {}
+}
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  document.getElementById("btn-theme").textContent = t === "dark" ? "☀️" : "🌙";
+}
+function toggleTheme() {
+  const n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(n);
+  try { localStorage.setItem("exam-theme", n); } catch (e) {}
+}
+
+/* keyboard access: Enter / Space activates tiles, rows and jump links */
+document.addEventListener("keydown", ev => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches(".sector-tile, .exam-row, .jump a")) {
+    ev.preventDefault(); ev.target.click();
+  }
+});
+
+(function init() {
+  let t = null;
+  try { t = localStorage.getItem("exam-theme"); } catch (e) {}
+  applyTheme(t || "dark");
+  try { const l = localStorage.getItem("exam-lang"); if (l === "hi" || l === "en") setLanguage(l); } catch (e) {}
+  renderHome();
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
